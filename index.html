@@ -218,7 +218,7 @@ int main()
     }
     return 0;   // cap, writer는 자동으로 닫힌다.
 }</code></pre></div>
-<div class="box"><b>웹캠으로 바꾸기:</b> <code>VideoCapture cap("stopwatch.avi");</code> → <code>VideoCapture cap(0);</code> 한 줄이면 된다(0 = 첫 번째 카메라, 안 되면 1). 웹캠은 fps를 0으로 돌려주는 경우가 있어 뼈대의 <code>if (fps &lt;= 0) fps = 30;</code>을 지우지 말 것. 웹캠은 끝이 없으니 <b>ESC로 끝내야</b> <code>output.avi</code>가 완성된다. 좌우가 거울처럼 보이게 하려면 읽은 직후 <code>flip(frame, frame, 1);</code>.</div>
+<div class="box"><b>웹캠으로 바꾸기:</b> <code>VideoCapture cap("stopwatch.avi");</code> → <code>VideoCapture cap(0);</code> 한 줄이면 된다(0 = 첫 번째 카메라, 안 되면 1). 웹캠은 fps를 0으로 돌려주는 경우가 있어 뼈대의 <code>if (fps &lt;= 0) fps = 30;</code>을 지우지 말 것. 웹캠은 끝이 없으니 <b>ESC로 끝내야</b> <code>output.avi</code>가 완성된다. 좌우가 거울처럼 보이게 하려면 읽은 직후 <code>flip(frame, frame, 1);</code>. 저장한 영상이 빨리 감기처럼 보이면 <code>waitKey(delay)</code>를 <code>waitKey(1)</code>로 — 웹캠은 <code>cap &gt;&gt; frame</code>이 이미 다음 프레임을 기다린다.</div>
 <div class="card" id="s3"><div class="card-h"><span class="t">키보드로 값 증가/감소/복원 (waitKey 루프)</span><button class="copy">복사</button></div><pre><code>// 뼈대 3: 키보드로 값 증가/감소/리셋, 현재 값을 화면에 putText
 // 예시는 밝기: '+' 증가, '-' 감소, r/R 원래대로, ESC 종료.
 #include "opencv2/opencv.hpp"

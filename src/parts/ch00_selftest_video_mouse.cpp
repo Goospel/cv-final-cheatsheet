@@ -1,4 +1,4 @@
-// Self-test for answers/p_video_mouse_mosaic.cpp: processFrame must be a verbatim copy of the answer's.
+// Self-test for answers/p_video_mouse_mosaic.cpp (includes the real answer file).
 #include "opencv2/opencv.hpp"
 #if __has_include(<opencv2/geometry.hpp>)
 #include <opencv2/geometry.hpp>   // OpenCV 5.0: getPerspectiveTransform etc.
@@ -8,22 +8,10 @@
 using namespace cv;
 using namespace std;
 
-// 7장 부품 ch07-mosaic 그대로: roi를 block 크기 칸으로 모자이크.
-void mosaic(Mat roi, int block)   // Mat을 값으로 받아도 img(rect)와 데이터를 공유하므로 원본에 반영됨.
-{
-    Mat small;
-    resize(roi, small, Size(max(1, roi.cols / block), max(1, roi.rows / block)), 0, 0, INTER_AREA);
-    resize(small, roi, roi.size(), 0, 0, INTER_NEAREST);   // 같은 크기로 다시 키우면 roi에 그대로 써짐.
-}
-
-// (3) 한 프레임 처리: 원본은 두고 복사본에서 영상 안으로 자른 ROI만 모자이크.
-Mat processFrame(const Mat& frame, Rect r, int block)
-{
-    Mat out = frame.clone();
-    r &= Rect(0, 0, frame.cols, frame.rows);   // 영상 밖으로 나간 부분은 잘라냄.
-    if (r.area() > 0) mosaic(out(r), block);
-    return out;
-}
+// 진짜 답안 파일을 그대로 끌어와 검사한다 (복사본이 어긋날 일이 없게)
+#define main answer_main
+#include "../answers/p_video_mouse_mosaic.cpp"
+#undef main
 
 int main()
 {
@@ -57,6 +45,10 @@ int main()
 
     // 넓이 0 ROI (클릭만 함) -> 그대로.
     assert(norm(processFrame(frame, Rect(50, 50, 0, 0), 10), frame, NORM_INF) == 0);
+
+    // 블록(10)보다 작은 ROI, 음수 원점 ROI -> 죽지 않아야 한다 (mosaic의 max(1, ...) 보호)
+    processFrame(frame, Rect(10, 10, 3, 3), 10);
+    processFrame(frame, Rect(-50, -50, 100, 100), 10);
 
     cout << "video_mouse selftest OK" << endl;
     return 0;
