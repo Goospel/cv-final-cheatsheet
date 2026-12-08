@@ -82,6 +82,11 @@
   <a href="#p6">예상 6 두 영상 블렌딩</a>
   <a href="#p7">예상 7 평활화 전후 비교</a>
   <a href="#p8">예상 8 동영상 + 마우스 모자이크</a>
+  <a href="#p9">예상 9 클릭 위치 마스크 합성</a>
+  <a href="#p10">예상 10 동영상 움직임 검출</a>
+  <a href="#p11">예상 11 밝기·명암비 트랙바 2개</a>
+  <a href="#p12">예상 12 키보드 필터 동영상</a>
+  <a href="#p13">예상 13 마우스 돋보기</a>
   <b>막혔을 때</b>
   <a href="#trap">6. 에러·함정 사전</a>
 </nav>
@@ -95,15 +100,16 @@
 <table>
 <tr><th>문제에 이런 말이 있으면</th><th>뼈대</th><th>부품</th><th>비슷한 완성 답안</th></tr>
 <tr><td>마우스 드래그 · 사각형 영역 · ROI · 잔상</td><td><a href="#s4">마우스</a></td><td><a href="#ch05">히스토그램</a></td><td><a href="#mid1">중간 1</a> · <a href="#p2">예상 2</a></td></tr>
-<tr><td>마우스로 점 찍기 · 네 모서리 · 클릭한 위치</td><td><a href="#s4">마우스</a></td><td><a href="#ch08">투시·어파인</a></td><td><a href="#p1">예상 1</a></td></tr>
+<tr><td>마우스로 점 찍기 · 네 모서리 · 클릭한 위치</td><td><a href="#s4">마우스</a></td><td><a href="#ch08">투시·어파인</a></td><td><a href="#p1">예상 1</a> · <a href="#p9">예상 9</a>(클릭한 곳에 붙이기)</td></tr>
+<tr><td>마우스를 <b>움직이면</b> 따라다니기 · 커서 주변 확대 · 돋보기</td><td><a href="#s4">마우스</a></td><td><a href="#ch08">크기 변환</a></td><td><a href="#p13">예상 13</a> — <code>EVENT_MOUSEMOVE</code>, 영역을 영상 안으로 밀어 넣기</td></tr>
 <tr><td><b>재생 중인 동영상(웹캠)</b>에 마우스로 영역 지정 · 그 영역만 계속 처리</td><td><a href="#s2">동영상</a> + <a href="#s4">마우스</a></td><td><a href="#ch07">모자이크·블러</a></td><td><a href="#p8">예상 8</a> — 콜백은 좌표만 기록, 그리기는 루프에서</td></tr>
-<tr><td>키보드로 증가/감소 · 단계 · r 키로 복원</td><td><a href="#s3">키보드</a></td><td>—</td><td><a href="#mid2">중간 2</a> · <a href="#p4">예상 4</a> · <a href="#p6">예상 6</a></td></tr>
-<tr><td>트랙바 · 슬라이더로 조절</td><td><a href="#s5">트랙바</a></td><td>—</td><td><a href="#p3">예상 3</a></td></tr>
-<tr><td>동영상 재생 · 새 동영상으로 저장 · 같은 크기</td><td><a href="#s2">동영상</a></td><td>—</td><td><a href="#mid2">중간 2</a> · <a href="#p3">예상 3</a> · <a href="#p4">예상 4</a></td></tr>
-<tr><td>밝기 · 명암비 · 포화(0~255) · 히스토그램 · 스트레칭 · 평활화</td><td>—</td><td><a href="#ch05">5장</a></td><td><a href="#mid1">중간 1</a> · <a href="#mid2">중간 2</a> · <a href="#p7">예상 7</a></td></tr>
-<tr><td>덧셈 · 뺄셈 · 차영상 · 블렌딩(가중합) · 마스크 · AND/OR/XOR</td><td>—</td><td><a href="#ch06">6장</a></td><td><a href="#p6">예상 6</a></td></tr>
-<tr><td>블러 · 가우시안 · 샤프닝 · 언샤프 · 노이즈 · 미디안 · 양방향</td><td>—</td><td><a href="#ch07">7장</a></td><td><a href="#p3">예상 3</a> · <a href="#p5">예상 5</a> · <a href="#p2">예상 2</a></td></tr>
-<tr><td>이동 · 회전 · 확대/축소 · 대칭 · 전단 · 어파인 · 투시</td><td>—</td><td><a href="#ch08">8장</a></td><td><a href="#p1">예상 1</a> · <a href="#p4">예상 4</a></td></tr>
+<tr><td>키보드로 증가/감소 · 단계 · r 키로 복원</td><td><a href="#s3">키보드</a></td><td>—</td><td><a href="#mid2">중간 2</a> · <a href="#p4">예상 4</a> · <a href="#p6">예상 6</a> · <a href="#p12">예상 12</a>(숫자 키로 모드 바꾸기)</td></tr>
+<tr><td>트랙바 · 슬라이더로 조절</td><td><a href="#s5">트랙바</a></td><td>—</td><td><a href="#p3">예상 3</a> · <a href="#p10">예상 10</a> · <a href="#p11">예상 11</a>(트랙바 2개 · 음수 범위)</td></tr>
+<tr><td>동영상 재생 · 새 동영상으로 저장 · 같은 크기</td><td><a href="#s2">동영상</a></td><td>—</td><td><a href="#mid2">중간 2</a> · <a href="#p3">예상 3</a> · <a href="#p4">예상 4</a> · <a href="#p10">예상 10</a> · <a href="#p12">예상 12</a></td></tr>
+<tr><td>밝기 · 명암비 · 포화(0~255) · 히스토그램 · 스트레칭 · 평활화</td><td>—</td><td><a href="#ch05">5장</a></td><td><a href="#mid1">중간 1</a> · <a href="#mid2">중간 2</a> · <a href="#p7">예상 7</a> · <a href="#p11">예상 11</a></td></tr>
+<tr><td>덧셈 · 뺄셈 · 차영상 · 블렌딩(가중합) · 마스크 · AND/OR/XOR</td><td>—</td><td><a href="#ch06">6장</a></td><td><a href="#p6">예상 6</a> · <a href="#p9">예상 9</a>(마스크) · <a href="#p10">예상 10</a>(차영상)</td></tr>
+<tr><td>블러 · 가우시안 · 샤프닝 · 언샤프 · 노이즈 · 미디안 · 양방향</td><td>—</td><td><a href="#ch07">7장</a></td><td><a href="#p3">예상 3</a> · <a href="#p5">예상 5</a> · <a href="#p2">예상 2</a> · <a href="#p12">예상 12</a>(엠보싱 filter2D)</td></tr>
+<tr><td>이동 · 회전 · 확대/축소 · 대칭 · 전단 · 어파인 · 투시</td><td>—</td><td><a href="#ch08">8장</a></td><td><a href="#p1">예상 1</a> · <a href="#p4">예상 4</a> · <a href="#p13">예상 13</a>(보간법)</td></tr>
 </table>
 
 <h2 id="setup">1. 시험 시작 — 환경 만들기 (목표 10분)</h2>
@@ -1590,6 +1596,400 @@ int main()
         else if (key == 'r' || key == 'R') roi = Rect();       // (4) 모자이크 해제.
     }
     // cap, writer는 main이 끝날 때 자동으로 닫힌다 (output.avi 완성)
+    return 0;
+}</code></pre></div>
+<div class="card" id="p9"><div class="card-h"><span class="t">예상 9 — 클릭한 위치에 비행기를 마스크로 합성 + 저장 <span class="tag">마우스 · 6장</span></span><button class="copy">복사</button></div><pre><code>/* 예상 문제: 클릭한 위치에 비행기를 마스크로 합성하기 (6장 마스크 copyTo + 마우스)
+   (1) field.bmp(배경), airplane.bmp(비행기), mask_plane.bmp(비행기 모양 흰색 마스크)를 불러온다.
+   (2) 마스크의 흰 부분을 감싸는 사각형만큼 비행기와 마스크를 잘라 둔다.
+   (3) 배경 창을 왼쪽 클릭하면 그 점이 비행기 중심이 되게 마스크 모양만 배경에 붙인다 (여러 번 가능).
+   (4) 비행기가 영상 밖으로 나가면 나가는 부분만 잘라 내고 붙인다 (프로그램이 죽으면 안 된다).
+   (5) 'r' 키: 처음 배경으로 되돌린다. 's' 키: composite.png 로 저장. ESC 키: 종료.
+*/
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform etc.
+#endif
+#include &lt;iostream&gt;
+using namespace cv;
+using namespace std;
+
+Mat gField, gCanvas, gPlane, gPlaneMask;   // 콜백에서 쓰려고 전역.
+
+// (3)(4) center 가 obj 의 중심이 되게 mask 부분만 dst 에 복사. 밖으로 나간 부분은 잘라 낸다.
+void pasteObject(Mat&amp; dst, const Mat&amp; obj, const Mat&amp; mask, Point center)
+{
+    Rect target(center.x - obj.cols / 2, center.y - obj.rows / 2, obj.cols, obj.rows);
+    Rect inside = target &amp; Rect(0, 0, dst.cols, dst.rows);   // 영상 안에 들어오는 부분만.
+    if (inside.empty()) return;
+    Rect from = inside - target.tl();                        // obj 기준 좌표로 옮긴 같은 영역.
+    obj(from).copyTo(dst(inside), mask(from));               // mask 가 0 아닌 픽셀만 복사.
+}
+
+void onMouse(int event, int x, int y, int, void*)
+{
+    if (event == EVENT_LBUTTONDOWN) {
+        pasteObject(gCanvas, gPlane, gPlaneMask, Point(x, y));
+        imshow("composite", gCanvas);
+    }
+}
+
+int main()
+{
+    // (1) 세 영상 읽기 (마스크는 1채널로 읽어야 copyTo 의 mask 로 쓸 수 있다).
+    gField = imread("field.bmp", IMREAD_COLOR);
+    Mat plane = imread("airplane.bmp", IMREAD_COLOR);
+    Mat mask = imread("mask_plane.bmp", IMREAD_GRAYSCALE);
+    if (gField.empty() || plane.empty() || mask.empty()) {
+        cerr &lt;&lt; "Image load failed!" &lt;&lt; endl;
+        return -1;
+    }
+
+    // (2) 마스크의 흰 부분을 감싸는 사각형으로 자르기 (흰색 = 128 보다 큰 픽셀).
+    Rect box = boundingRect(mask &gt; 128);
+    gPlane = plane(box).clone();
+    gPlaneMask = mask(box).clone();
+
+    gCanvas = gField.clone();
+    namedWindow("composite");
+    setMouseCallback("composite", onMouse);
+    imshow("composite", gCanvas);
+
+    while (true) {
+        int key = waitKey(0);
+        if (key == 27) break;   // ESC
+        if (key == 'r' || key == 'R') {          // (5) 리셋.
+            gCanvas = gField.clone();
+            imshow("composite", gCanvas);
+        }
+        else if (key == 's' || key == 'S') {     // (5) 저장.
+            if (imwrite("composite.png", gCanvas)) cout &lt;&lt; "Saved composite.png" &lt;&lt; endl;
+            else cerr &lt;&lt; "Save failed!" &lt;&lt; endl;
+        }
+    }
+    destroyAllWindows();
+    return 0;
+}</code></pre></div>
+<div class="card" id="p10"><div class="card-h"><span class="t">예상 10 — 동영상 움직임 검출(앞 프레임과 차영상) + 저장 <span class="tag">트랙바 · 동영상 · 6장</span></span><button class="copy">복사</button></div><pre><code>/* 예상 문제: 동영상에서 움직인 부분 표시하기 (6장 absdiff 차영상 + 트랙바 + 동영상 저장)
+   (1) stopwatch.avi 를 원래 속도로 재생한다.
+   (2) 지금 프레임과 바로 앞 프레임을 그레이스케일로 바꿔 차영상(absdiff)을 구한다.
+   (3) 차이가 임계값보다 큰 픽셀을 원본 프레임 위에 빨간색으로 칠한다.
+   (4) 임계값은 트랙바(0 ~ 100, 처음 30)로 조절하고, 움직인 픽셀 비율(%)을 화면에 표시한다.
+   (5) 빨간색이 칠해진 결과를 motion.avi 로 저장한다 (입력과 같은 크기, 같은 fps). ESC 키: 종료.
+*/
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform etc.
+#endif
+#include &lt;iostream&gt;
+using namespace cv;
+using namespace std;
+
+int gThresh = 30;   // 트랙바 콜백이 바꾸는 전역 값.
+
+// (4) 트랙바를 움직이면 호출: pos = 트랙바 위치.
+void onThresh(int pos, void*) { gThresh = pos; }
+
+// (2)(3) 앞 프레임과 차이가 th 보다 큰 픽셀 = 255 인 마스크.
+Mat motionMask(const Mat&amp; prevGray, const Mat&amp; gray, int th)
+{
+    Mat diff;
+    absdiff(prevGray, gray, diff);
+    return diff &gt; th;   // 비교 연산 결과는 0 / 255 인 CV_8U 영상.
+}
+
+int main()
+{
+    // (1) 동영상 열기 + fps (0 이 나오면 30 으로).
+    VideoCapture cap("stopwatch.avi");
+    if (!cap.isOpened()) { cerr &lt;&lt; "Video open failed!" &lt;&lt; endl; return -1; }
+    double fps = cap.get(CAP_PROP_FPS);
+    if (fps &lt;= 0) fps = 30;
+    int delay = cvRound(1000 / fps);
+    Size size((int)cap.get(CAP_PROP_FRAME_WIDTH), (int)cap.get(CAP_PROP_FRAME_HEIGHT));
+
+    // (5) 같은 크기, 같은 fps 로 저장 준비.
+    VideoWriter writer("motion.avi", VideoWriter::fourcc('M', 'J', 'P', 'G'), fps, size);
+    if (!writer.isOpened()) { cerr &lt;&lt; "VideoWriter open failed!" &lt;&lt; endl; return -1; }
+
+    // (4) 트랙바 (값 포인터는 nullptr: 포인터 방식은 deprecated 경고가 뜬다, 값은 콜백에서 받는다).
+    namedWindow("motion");
+    createTrackbar("threshold", "motion", nullptr, 100, onThresh);
+    setTrackbarPos("threshold", "motion", 30);   // 처음 위치.
+
+    Mat frame, gray, prevGray;
+    while (true) {
+        cap &gt;&gt; frame;
+        if (frame.empty()) break;
+        cvtColor(frame, gray, COLOR_BGR2GRAY);
+        if (prevGray.empty()) gray.copyTo(prevGray);   // 첫 프레임은 자기 자신과 비교.
+
+        // (2)(3) 움직인 픽셀만 빨간색.
+        Mat mask = motionMask(prevGray, gray, gThresh);
+        Mat out = frame.clone();
+        out.setTo(Scalar(0, 0, 255), mask);
+        writer &lt;&lt; out;   // 저장은 글자 없는 결과.
+
+        // (4) 움직인 비율 표시 (보기용 복사본에만).
+        double ratio = 100.0 * countNonZero(mask) / mask.total();
+        Mat view = out.clone();
+        putText(view, cv::format("th=%d  moved=%.1f%%", gThresh, ratio), Point(10, 30),
+            FONT_HERSHEY_SIMPLEX, 0.8, Scalar(0, 255, 255), 2);
+        imshow("motion", view);
+
+        gray.copyTo(prevGray);   // 다음 비교용으로 지금 프레임을 보관.
+        if (waitKey(delay) == 27) break;   // ESC
+    }
+    cout &lt;&lt; "Saved motion.avi" &lt;&lt; endl;
+    destroyAllWindows();
+    return 0;
+}</code></pre></div>
+<div class="card" id="p11"><div class="card-h"><span class="t">예상 11 — 밝기·명암비 트랙바 2개 + 실시간 히스토그램 <span class="tag">트랙바 · 5장</span></span><button class="copy">복사</button></div><pre><code>/* 예상 문제: 밝기·명암비 트랙바 두 개 + 실시간 히스토그램 (5장)
+   (1) lenna.bmp 를 그레이스케일로 불러온다.
+   (2) 트랙바 두 개: brightness(-100 ~ +100), contrast(alpha -1.0 ~ +2.0, 0.1 단위).
+   (3) dst = src + (src - 128) * alpha + brightness 로 바꾸고 0 ~ 255 를 넘지 않게 한다.
+   (4) 결과 영상의 히스토그램을 다른 창에 그리고, 트랙바를 움직이면 둘 다 바로 바뀐다.
+   (5) 'r' 키: 두 트랙바를 처음 값으로. 's' 키: 결과를 bc.png 로 저장. ESC 키: 종료.
+*/
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform etc.
+#endif
+#include &lt;iostream&gt;
+using namespace cv;
+using namespace std;
+
+// 트랙바는 0 이상 정수만 되므로 오프셋을 둔다: brightness = pos - 100, alpha = (pos - 10) / 10.
+int gBrightPos = 100;   // 0 ~ 200, 처음 = 밝기 0.
+int gAlphaPos = 10;     // 0 ~ 30,  처음 = alpha 0.0 (원본 그대로).
+
+// (2) 트랙바를 움직이면 호출되어 위치를 전역에 기록 (그리기는 루프에서).
+void onBright(int pos, void*) { gBrightPos = pos; }
+void onAlpha(int pos, void*) { gAlphaPos = pos; }
+
+// (3) 명암비 + 밝기. saturate_cast 로 0 ~ 255 를 넘지 않게.
+Mat brightContrast(const Mat&amp; src, int brightness, double alpha)
+{
+    Mat dst(src.size(), CV_8UC1);
+    for (int y = 0; y &lt; src.rows; y++)
+        for (int x = 0; x &lt; src.cols; x++) {
+            int v = src.at&lt;uchar&gt;(y, x);
+            dst.at&lt;uchar&gt;(y, x) = saturate_cast&lt;uchar&gt;(v + (v - 128) * alpha + brightness);
+        }
+    return dst;
+}
+
+// (4) 256 칸 히스토그램을 256 x 100 영상으로 그리기 (가장 큰 칸 = 높이 100).
+Mat histImage(const Mat&amp; gray)
+{
+    Mat hist;
+    int channels[] = { 0 };
+    int histSize[] = { 256 };
+    float range[] = { 0, 256 };
+    const float* ranges[] = { range };
+    calcHist(&amp;gray, 1, channels, Mat(), hist, 1, histSize, ranges);
+
+    double maxVal = 0;
+    minMaxLoc(hist, 0, &amp;maxVal);
+    Mat img(100, 256, CV_8UC1, Scalar(255));
+    for (int i = 0; i &lt; 256; i++) {
+        int h = cvRound(hist.at&lt;float&gt;(i) * 100 / maxVal);   // at&lt;float&gt;(i): 4.x / 5.0 모두 동작.
+        line(img, Point(i, 100), Point(i, 100 - h), Scalar(0));
+    }
+    return img;
+}
+
+int main()
+{
+    // (1)
+    Mat src = imread("lenna.bmp", IMREAD_GRAYSCALE);
+    if (src.empty()) { cerr &lt;&lt; "Image load failed!" &lt;&lt; endl; return -1; }
+
+    // (2) 트랙바 두 개 (값 포인터는 nullptr, 값은 콜백에서 받는다).
+    namedWindow("dst");
+    createTrackbar("brightness", "dst", nullptr, 200, onBright);
+    createTrackbar("contrast", "dst", nullptr, 30, onAlpha);
+    setTrackbarPos("brightness", "dst", 100);   // 처음 위치 = 밝기 0.
+    setTrackbarPos("contrast", "dst", 10);      // 처음 위치 = alpha 0.0.
+
+    Mat dst;
+    while (true) {
+        // (3)(4) 매 루프 다시 계산하니 트랙바를 움직이면 바로 반영된다.
+        int brightness = gBrightPos - 100;
+        double alpha = (gAlphaPos - 10) / 10.0;
+        dst = brightContrast(src, brightness, alpha);
+        imshow("dst", dst);
+        imshow("histogram", histImage(dst));
+
+        int key = waitKey(30);
+        if (key == 27) break;   // ESC
+        if (key == 'r' || key == 'R') {          // (5) 리셋 (setTrackbarPos 가 콜백도 불러 전역 값이 같이 바뀐다).
+            setTrackbarPos("brightness", "dst", 100);
+            setTrackbarPos("contrast", "dst", 10);
+        }
+        else if (key == 's' || key == 'S') {     // (5) 저장.
+            if (imwrite("bc.png", dst)) cout &lt;&lt; "Saved bc.png (b=" &lt;&lt; brightness &lt;&lt; ", alpha=" &lt;&lt; alpha &lt;&lt; ")" &lt;&lt; endl;
+            else cerr &lt;&lt; "Save failed!" &lt;&lt; endl;
+        }
+    }
+    destroyAllWindows();
+    return 0;
+}</code></pre></div>
+<div class="card" id="p12"><div class="card-h"><span class="t">예상 12 — 숫자 키로 엠보싱·샤프닝·블러 바꿔 가며 동영상 저장 <span class="tag">키보드 · 동영상 · 7장</span></span><button class="copy">복사</button></div><pre><code>/* 예상 문제: 키보드로 필터를 바꿔 가며 동영상 저장하기 (7장 filter2D 엠보싱·샤프닝 + 블러)
+   (1) stopwatch.avi 를 원래 속도로 재생한다.
+   (2) 숫자 키로 필터를 바꾼다: '1' 원본, '2' 엠보싱, '3' 샤프닝, '4' 가우시안 블러(sigma 3), '5' 미디안(5).
+   (3) 엠보싱과 샤프닝은 3x3 마스크를 직접 만들어 filter2D 로 적용한다 (엠보싱은 128 을 더해 회색 바탕).
+   (4) 지금 필터 이름을 화면에 표시하고, 스페이스 키: 일시정지 / 다시 재생.
+   (5) 필터가 적용된 프레임을 filtered.avi 로 저장한다 (입력과 같은 크기, 같은 fps). ESC 키: 종료.
+*/
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform etc.
+#endif
+#include &lt;iostream&gt;
+using namespace cv;
+using namespace std;
+
+// (2)(3) mode 번호에 맞는 필터 적용. 결과는 입력과 같은 크기·타입.
+Mat applyFilter(const Mat&amp; src, int mode)
+{
+    Mat dst;
+    if (mode == 2) {
+        float e[] = { -1, -1, 0,
+                      -1,  0, 1,
+                       0,  1, 1 };
+        filter2D(src, dst, -1, Mat(3, 3, CV_32FC1, e), Point(-1, -1), 128);   // delta 128 = 회색 바탕.
+    }
+    else if (mode == 3) {
+        float s[] = {  0, -1,  0,
+                      -1,  5, -1,
+                       0, -1,  0 };
+        filter2D(src, dst, -1, Mat(3, 3, CV_32FC1, s));
+    }
+    else if (mode == 4) GaussianBlur(src, dst, Size(), 3);
+    else if (mode == 5) medianBlur(src, dst, 5);
+    else dst = src.clone();   // 1 = 원본.
+    return dst;
+}
+
+int main()
+{
+    // (1) 동영상 열기 + fps (0 이 나오면 30 으로).
+    VideoCapture cap("stopwatch.avi");
+    if (!cap.isOpened()) { cerr &lt;&lt; "Video open failed!" &lt;&lt; endl; return -1; }
+    double fps = cap.get(CAP_PROP_FPS);
+    if (fps &lt;= 0) fps = 30;
+    int delay = cvRound(1000 / fps);
+    Size size((int)cap.get(CAP_PROP_FRAME_WIDTH), (int)cap.get(CAP_PROP_FRAME_HEIGHT));
+
+    // (5) 저장 준비.
+    VideoWriter writer("filtered.avi", VideoWriter::fourcc('M', 'J', 'P', 'G'), fps, size);
+    if (!writer.isOpened()) { cerr &lt;&lt; "VideoWriter open failed!" &lt;&lt; endl; return -1; }
+
+    const char* names[] = { "", "original", "emboss", "sharpen", "gaussian", "median" };
+    int mode = 1;
+    bool paused = false;
+    Mat frame, out;
+
+    while (true) {
+        if (!paused) {
+            cap &gt;&gt; frame;
+            if (frame.empty()) break;
+            out = applyFilter(frame, mode);
+            writer &lt;&lt; out;   // 일시정지 중에는 저장하지 않는다 (같은 프레임이 반복 저장되지 않게).
+        }
+        else out = applyFilter(frame, mode);   // 멈춘 화면에서도 필터를 바꿔 볼 수 있게.
+
+        // (4) 필터 이름 표시 (보기용 복사본에만).
+        Mat view = out.clone();
+        putText(view, names[mode], Point(10, 30), FONT_HERSHEY_SIMPLEX, 1.0, Scalar(0, 0, 255), 2);
+        imshow("filter", view);
+
+        int key = waitKey(delay);
+        if (key == 27) break;   // ESC
+        if (key &gt;= '1' &amp;&amp; key &lt;= '5') mode = key - '0';   // (2)
+        else if (key == ' ') paused = !paused;           // (4)
+    }
+    cout &lt;&lt; "Saved filtered.avi" &lt;&lt; endl;
+    destroyAllWindows();
+    return 0;
+}</code></pre></div>
+<div class="card" id="p13"><div class="card-h"><span class="t">예상 13 — 마우스 돋보기(보간법·배율) <span class="tag">마우스 · 키보드 · 8장</span></span><button class="copy">복사</button></div><pre><code>/* 예상 문제: 마우스 돋보기 (8장 크기 변환 resize 보간법 + 마우스 이동 + 키보드)
+   (1) lenna.bmp 를 불러와 창에 띄운다.
+   (2) 마우스를 움직이면 커서 주변 80 x 80 영역을 배율만큼 확대(resize)해 "zoom" 창에 보여 준다.
+   (3) 원본 창에는 지금 확대 중인 영역을 초록 사각형으로 표시한다 (사각형이 잔상으로 남으면 안 된다).
+   (4) 커서가 가장자리에 있어도 영역이 영상 밖으로 나가지 않게 안쪽으로 밀어 넣는다.
+   (5) '1' 최근접, '2' 양선형, '3' 3차 보간. '+' / '-' 키: 배율 2 ~ 8. 's' 키: zoom.png 저장. ESC 키: 종료.
+*/
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform etc.
+#endif
+#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace cv;
+using namespace std;
+
+Point gCursor(-1, -1);   // 콜백은 좌표만 기록, 그리기는 루프에서.
+
+void onMouse(int event, int x, int y, int, void*)
+{
+    if (event == EVENT_MOUSEMOVE) gCursor = Point(x, y);
+}
+
+// (2)(4) center 주변 side x side 영역. 영상 밖으로 나가면 안쪽으로 민다 (영상이 더 작으면 영상 전체).
+Rect zoomRect(Point center, int side, Size img)
+{
+    int w = min(side, img.width), h = min(side, img.height);
+    int x = min(max(center.x - w / 2, 0), img.width - w);
+    int y = min(max(center.y - h / 2, 0), img.height - h);
+    return Rect(x, y, w, h);
+}
+
+int main()
+{
+    // (1)
+    Mat src = imread("lenna.bmp", IMREAD_COLOR);
+    if (src.empty()) { cerr &lt;&lt; "Image load failed!" &lt;&lt; endl; return -1; }
+    namedWindow("src");
+    setMouseCallback("src", onMouse);
+    gCursor = Point(src.cols / 2, src.rows / 2);
+
+    int scale = 4;
+    int interp = INTER_LINEAR;
+    const char* interpName = "linear";
+    Mat zoom;
+
+    while (true) {
+        // (2)(4) 확대할 영역 -&gt; resize.
+        Rect r = zoomRect(gCursor, 80, src.size());
+        resize(src(r), zoom, Size(), scale, scale, interp);
+
+        // (3) 사각형은 매번 원본의 복사본에 그린다 = 잔상 없음.
+        Mat view = src.clone();
+        rectangle(view, r, Scalar(0, 255, 0), 2);
+        imshow("src", view);
+
+        Mat zview = zoom.clone();
+        putText(zview, cv::format("x%d %s", scale, interpName), Point(10, 30),
+            FONT_HERSHEY_SIMPLEX, 0.9, Scalar(0, 0, 255), 2);
+        imshow("zoom", zview);
+
+        int key = waitKey(30);
+        if (key == 27) break;   // ESC
+        // (5) 보간법.
+        if (key == '1') { interp = INTER_NEAREST; interpName = "nearest"; }
+        else if (key == '2') { interp = INTER_LINEAR; interpName = "linear"; }
+        else if (key == '3') { interp = INTER_CUBIC; interpName = "cubic"; }
+        // (5) 배율 2 ~ 8.
+        else if (key == '+' || key == '=') scale = min(scale + 1, 8);
+        else if (key == '-' || key == '_') scale = max(scale - 1, 2);
+        // (5) 저장 (글자 없는 확대 영상).
+        else if (key == 's' || key == 'S') {
+            if (imwrite("zoom.png", zoom)) cout &lt;&lt; "Saved zoom.png" &lt;&lt; endl;
+            else cerr &lt;&lt; "Save failed!" &lt;&lt; endl;
+        }
+    }
+    destroyAllWindows();
     return 0;
 }</code></pre></div>
 
