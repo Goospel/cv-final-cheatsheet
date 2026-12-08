@@ -109,12 +109,14 @@
 <h2 id="setup">1. 시험 시작 — 환경 만들기 (목표 10분)</h2>
 <p>중간고사 때 시험장 PC에는 <b>OpenCV가 없었고 VS도 설정이 안 돼 있었다.</b> 아래 ①~④를 순서대로 하면 프로젝트 속성을 하나도 만지지 않고 F5까지 간다. <b>①의 다운로드를 걸어 놓고 기다리는 동안 ②를 한다.</b></p>
 
+<div class="box"><b>중간고사 때와 같은 PC라면 먼저 ②→③부터:</b> 학교 PC는 초기화하지 않으니 그때 푼 OpenCV가 남아 있을 수 있다. starter.zip을 풀고 F5 → 초록 창이 뜨면 <b>①은 건너뛴다</b>(4.x여도 이 사이트 코드는 된다). <code>OpenCV not found</code>가 나오면 그때 ①을 한다 — 예전 OpenCV를 찾아 헤매지 말고 새로 받는 게 빠르다.</div>
+
 <div class="step"><div class="num">①</div><div class="body">
 <h3>OpenCV 받아서 <code>C:\</code>에 풀기 <span class="time">다운로드 2~5분 + 풀기 1분</span></h3>
 <ol>
 <li>이 링크를 연다(다운로드가 바로 시작, 186MB):<br><a href="https://github.com/opencv/opencv/releases/download/5.0.0/opencv-5.0.0-windows.exe"><code>https://github.com/opencv/opencv/releases/download/5.0.0/opencv-5.0.0-windows.exe</code></a><br><span class="note">이 사이트 코드를 검증한 버전. 안 열리면 <a href="https://github.com/opencv/opencv/releases">릴리스 목록</a>에서 <code>opencv-4.x.x-windows.exe</code>(4.13·4.14)도 된다 — arm64 아닌 것.</span></li>
 <li>받은 exe 실행. 「Windows의 PC 보호」 파란 창이 뜨면 <b>추가 정보 → 실행</b>.</li>
-<li>「Extract to:」 칸을 지우고 <code>C:\</code> 입력 → <b>Extract</b>. 끝나면 <code>C:\opencv\build</code>가 생긴다.<br><span class="note"><code>C:\</code>에 권한이 없다고 나오면 칸을 그대로 두고 Extract — 다운로드 폴더나 바탕화면(OneDrive 바탕화면 포함)에 풀어도 ②의 시작 프로젝트가 알아서 찾는다.</span></li>
+<li>「Extract to:」 칸을 지우고 <code>C:\</code> 입력 → <b>Extract</b>. 끝나면 <code>C:\opencv\build</code>가 생긴다.<br><span class="note">이 exe는 설치 프로그램이 아니라 압축 풀기다 — 칸의 기본값은 exe가 있는 폴더(보통 다운로드)이고 PATH 같은 설정은 하지 않는다.</span><br><span class="note"><code>C:\</code>에 권한이 없다고 나오면 칸을 그대로 두고 Extract — 다운로드 폴더나 바탕화면(OneDrive 바탕화면 포함)에 풀어도 ②의 시작 프로젝트가 알아서 찾는다.</span></li>
 </ol>
 </div></div>
 
