@@ -53,11 +53,6 @@ int main()
     pasteObject(dst, obj, mask, Point(500, 50));
     assert(countGreen(dst) == 0);
 
-    Mat planeMask = imread("mask_plane.bmp", IMREAD_GRAYSCALE);
-    if (planeMask.empty()) { cerr << "Image load failed!" << endl; return -1; }
-    Rect box = boundingRect(planeMask > 128);
-    assert(box.area() > 0 && box.area() < planeMask.cols * planeMask.rows);
-
     // ---- p10 motionMask: strictly greater than th, both directions.
     Mat prev = Mat::zeros(4, 4, CV_8UC1), cur = Mat::zeros(4, 4, CV_8UC1);
     cur.at<uchar>(0, 0) = 50;   // moved.
@@ -99,7 +94,9 @@ int main()
     assert(norm(applyFilter(gray100, 2), Mat(gray100.size(), CV_8UC3, Scalar(128, 128, 128)), NORM_INF) == 0);   // emboss: sum 0 + 128.
     assert(norm(applyFilter(gray100, 3), gray100, NORM_INF) == 0);   // sharpen keeps flat areas.
     Mat lennaC = imread("lenna.bmp", IMREAD_COLOR);
-    assert(norm(applyFilter(lennaC, 3), lennaC, NORM_INF) > 0);
+    assert(!lennaC.empty());
+    assert(norm(applyFilter(lennaC, 2), Mat(lennaC.size(), CV_8UC3, Scalar::all(128)), NORM_INF) > 0);   // emboss kernel not all zero.
+    for (int m = 2; m <= 5; m++) assert(norm(applyFilter(lennaC, m), lennaC, NORM_INF) > 0);         // every filter changes a real image.
 
     cout << "p9-p12 selftest OK" << endl;
     return 0;

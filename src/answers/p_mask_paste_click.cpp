@@ -44,7 +44,7 @@ int main()
         return -1;
     }
 
-    // (2) 마스크의 흰 부분을 감싸는 사각형으로 자르기 (흰색 = 0 이 아닌 픽셀).
+    // (2) 마스크의 흰 부분을 감싸는 사각형으로 자르기 (흰색 = 128 보다 큰 픽셀).
     Rect box = boundingRect(mask > 128);
     gPlane = plane(box).clone();
     gPlaneMask = mask(box).clone();

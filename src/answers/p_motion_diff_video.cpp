@@ -13,7 +13,10 @@
 using namespace cv;
 using namespace std;
 
-int gThresh = 30;   // 트랙바가 직접 바꾸는 전역 값.
+int gThresh = 30;   // 트랙바 콜백이 바꾸는 전역 값.
+
+// (4) 트랙바를 움직이면 호출: pos = 트랙바 위치.
+void onThresh(int pos, void*) { gThresh = pos; }
 
 // (2)(3) 앞 프레임과 차이가 th 보다 큰 픽셀 = 255 인 마스크.
 Mat motionMask(const Mat& prevGray, const Mat& gray, int th)
@@ -37,9 +40,10 @@ int main()
     VideoWriter writer("motion.avi", VideoWriter::fourcc('M', 'J', 'P', 'G'), fps, size);
     if (!writer.isOpened()) { cerr << "VideoWriter open failed!" << endl; return -1; }
 
-    // (4) 트랙바 (값 포인터 방식: 콜백 없이 gThresh 가 바로 바뀐다).
+    // (4) 트랙바 (값 포인터는 nullptr: 포인터 방식은 deprecated 경고가 뜬다, 값은 콜백에서 받는다).
     namedWindow("motion");
-    createTrackbar("threshold", "motion", &gThresh, 100);
+    createTrackbar("threshold", "motion", nullptr, 100, onThresh);
+    setTrackbarPos("threshold", "motion", 30);   // 처음 위치.
 
     Mat frame, gray, prevGray;
     while (true) {

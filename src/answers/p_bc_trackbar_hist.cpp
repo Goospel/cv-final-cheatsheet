@@ -17,6 +17,10 @@ using namespace std;
 int gBrightPos = 100;   // 0 ~ 200, 처음 = 밝기 0.
 int gAlphaPos = 10;     // 0 ~ 30,  처음 = alpha 0.0 (원본 그대로).
 
+// (2) 트랙바를 움직이면 호출되어 위치를 전역에 기록 (그리기는 루프에서).
+void onBright(int pos, void*) { gBrightPos = pos; }
+void onAlpha(int pos, void*) { gAlphaPos = pos; }
+
 // (3) 명암비 + 밝기. saturate_cast 로 0 ~ 255 를 넘지 않게.
 Mat brightContrast(const Mat& src, int brightness, double alpha)
 {
@@ -55,10 +59,12 @@ int main()
     Mat src = imread("lenna.bmp", IMREAD_GRAYSCALE);
     if (src.empty()) { cerr << "Image load failed!" << endl; return -1; }
 
-    // (2) 트랙바 두 개 (값 포인터 방식).
+    // (2) 트랙바 두 개 (값 포인터는 nullptr, 값은 콜백에서 받는다).
     namedWindow("dst");
-    createTrackbar("brightness", "dst", &gBrightPos, 200);
-    createTrackbar("contrast", "dst", &gAlphaPos, 30);
+    createTrackbar("brightness", "dst", nullptr, 200, onBright);
+    createTrackbar("contrast", "dst", nullptr, 30, onAlpha);
+    setTrackbarPos("brightness", "dst", 100);   // 처음 위치 = 밝기 0.
+    setTrackbarPos("contrast", "dst", 10);      // 처음 위치 = alpha 0.0.
 
     Mat dst;
     while (true) {
@@ -71,7 +77,7 @@ int main()
 
         int key = waitKey(30);
         if (key == 27) break;   // ESC
-        if (key == 'r' || key == 'R') {          // (5) 리셋 (전역 값과 트랙바 위치를 함께).
+        if (key == 'r' || key == 'R') {          // (5) 리셋 (setTrackbarPos 가 콜백도 불러 전역 값이 같이 바뀐다).
             setTrackbarPos("brightness", "dst", 100);
             setTrackbarPos("contrast", "dst", 10);
         }

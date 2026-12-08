@@ -1644,7 +1644,7 @@ int main()
         return -1;
     }
 
-    // (2) 마스크의 흰 부분을 감싸는 사각형으로 자르기 (흰색 = 0 이 아닌 픽셀).
+    // (2) 마스크의 흰 부분을 감싸는 사각형으로 자르기 (흰색 = 128 보다 큰 픽셀).
     Rect box = boundingRect(mask &gt; 128);
     gPlane = plane(box).clone();
     gPlaneMask = mask(box).clone();
@@ -1684,7 +1684,10 @@ int main()
 using namespace cv;
 using namespace std;
 
-int gThresh = 30;   // 트랙바가 직접 바꾸는 전역 값.
+int gThresh = 30;   // 트랙바 콜백이 바꾸는 전역 값.
+
+// (4) 트랙바를 움직이면 호출: pos = 트랙바 위치.
+void onThresh(int pos, void*) { gThresh = pos; }
 
 // (2)(3) 앞 프레임과 차이가 th 보다 큰 픽셀 = 255 인 마스크.
 Mat motionMask(const Mat&amp; prevGray, const Mat&amp; gray, int th)
@@ -1708,9 +1711,10 @@ int main()
     VideoWriter writer("motion.avi", VideoWriter::fourcc('M', 'J', 'P', 'G'), fps, size);
     if (!writer.isOpened()) { cerr &lt;&lt; "VideoWriter open failed!" &lt;&lt; endl; return -1; }
 
-    // (4) 트랙바 (값 포인터 방식: 콜백 없이 gThresh 가 바로 바뀐다).
+    // (4) 트랙바 (값 포인터는 nullptr: 포인터 방식은 deprecated 경고가 뜬다, 값은 콜백에서 받는다).
     namedWindow("motion");
-    createTrackbar("threshold", "motion", &amp;gThresh, 100);
+    createTrackbar("threshold", "motion", nullptr, 100, onThresh);
+    setTrackbarPos("threshold", "motion", 30);   // 처음 위치.
 
     Mat frame, gray, prevGray;
     while (true) {
@@ -1758,6 +1762,10 @@ using namespace std;
 int gBrightPos = 100;   // 0 ~ 200, 처음 = 밝기 0.
 int gAlphaPos = 10;     // 0 ~ 30,  처음 = alpha 0.0 (원본 그대로).
 
+// (2) 트랙바를 움직이면 호출되어 위치를 전역에 기록 (그리기는 루프에서).
+void onBright(int pos, void*) { gBrightPos = pos; }
+void onAlpha(int pos, void*) { gAlphaPos = pos; }
+
 // (3) 명암비 + 밝기. saturate_cast 로 0 ~ 255 를 넘지 않게.
 Mat brightContrast(const Mat&amp; src, int brightness, double alpha)
 {
@@ -1796,10 +1804,12 @@ int main()
     Mat src = imread("lenna.bmp", IMREAD_GRAYSCALE);
     if (src.empty()) { cerr &lt;&lt; "Image load failed!" &lt;&lt; endl; return -1; }
 
-    // (2) 트랙바 두 개 (값 포인터 방식).
+    // (2) 트랙바 두 개 (값 포인터는 nullptr, 값은 콜백에서 받는다).
     namedWindow("dst");
-    createTrackbar("brightness", "dst", &amp;gBrightPos, 200);
-    createTrackbar("contrast", "dst", &amp;gAlphaPos, 30);
+    createTrackbar("brightness", "dst", nullptr, 200, onBright);
+    createTrackbar("contrast", "dst", nullptr, 30, onAlpha);
+    setTrackbarPos("brightness", "dst", 100);   // 처음 위치 = 밝기 0.
+    setTrackbarPos("contrast", "dst", 10);      // 처음 위치 = alpha 0.0.
 
     Mat dst;
     while (true) {
@@ -1812,7 +1822,7 @@ int main()
 
         int key = waitKey(30);
         if (key == 27) break;   // ESC
-        if (key == 'r' || key == 'R') {          // (5) 리셋 (전역 값과 트랙바 위치를 함께).
+        if (key == 'r' || key == 'R') {          // (5) 리셋 (setTrackbarPos 가 콜백도 불러 전역 값이 같이 바뀐다).
             setTrackbarPos("brightness", "dst", 100);
             setTrackbarPos("contrast", "dst", 10);
         }
