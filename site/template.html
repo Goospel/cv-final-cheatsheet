@@ -69,6 +69,7 @@
   <a href="#p5">예상 5 노이즈 후 필터 비교</a>
   <a href="#p6">예상 6 두 영상 블렌딩</a>
   <a href="#p7">예상 7 평활화 전후 비교</a>
+  <a href="#p8">예상 8 동영상 + 마우스 모자이크</a>
   <b>막혔을 때</b>
   <a href="#trap">6. 에러·함정 사전</a>
 </nav>
@@ -83,6 +84,7 @@
 <tr><th>문제에 이런 말이 있으면</th><th>뼈대</th><th>부품</th><th>비슷한 완성 답안</th></tr>
 <tr><td>마우스 드래그 · 사각형 영역 · ROI · 잔상</td><td><a href="#s4">마우스</a></td><td><a href="#ch05">히스토그램</a></td><td><a href="#mid1">중간 1</a> · <a href="#p2">예상 2</a></td></tr>
 <tr><td>마우스로 점 찍기 · 네 모서리 · 클릭한 위치</td><td><a href="#s4">마우스</a></td><td><a href="#ch08">투시·어파인</a></td><td><a href="#p1">예상 1</a></td></tr>
+<tr><td><b>재생 중인 동영상(웹캠)</b>에 마우스로 영역 지정 · 그 영역만 계속 처리</td><td><a href="#s2">동영상</a> + <a href="#s4">마우스</a></td><td><a href="#ch07">모자이크·블러</a></td><td><a href="#p8">예상 8</a> — 콜백은 좌표만 기록, 그리기는 루프에서</td></tr>
 <tr><td>키보드로 증가/감소 · 단계 · r 키로 복원</td><td><a href="#s3">키보드</a></td><td>—</td><td><a href="#mid2">중간 2</a> · <a href="#p4">예상 4</a> · <a href="#p6">예상 6</a></td></tr>
 <tr><td>트랙바 · 슬라이더로 조절</td><td><a href="#s5">트랙바</a></td><td>—</td><td><a href="#p3">예상 3</a></td></tr>
 <tr><td>동영상 재생 · 새 동영상으로 저장 · 같은 크기</td><td><a href="#s2">동영상</a></td><td>—</td><td><a href="#mid2">중간 2</a> · <a href="#p3">예상 3</a> · <a href="#p4">예상 4</a></td></tr>
@@ -142,6 +144,7 @@
 <p>각 뼈대는 그 자체로 빌드·실행되는 완전한 프로그램이다. 상태(값·좌표·ROI)는 <b>전역 변수</b>에 두고 콜백·루프에서 같이 쓴다 — 콜백의 <code>userdata</code> 형 변환은 쓰지 않는다(중간고사에서 <code>VideoCapture</code>를 넘기고 <code>Mat</code>으로 꺼내 죽는 코드가 나왔다).</p>
 <div class="card" id="s1"><div class="card-h"><span class="t">영상 읽기 · 그레이 변환 · 표시 · 저장</span><button class="copy">복사</button></div><!--file:src/skeleton/s1_image_io.cpp--></div>
 <div class="card" id="s2"><div class="card-h"><span class="t">동영상 재생 + 같은 크기·fps로 저장</span><button class="copy">복사</button></div><!--file:src/skeleton/s2_video_rw.cpp--></div>
+<div class="box"><b>웹캠으로 바꾸기:</b> <code>VideoCapture cap("stopwatch.avi");</code> → <code>VideoCapture cap(0);</code> 한 줄이면 된다(0 = 첫 번째 카메라, 안 되면 1). 웹캠은 fps를 0으로 돌려주는 경우가 있어 뼈대의 <code>if (fps &lt;= 0) fps = 30;</code>을 지우지 말 것. 웹캠은 끝이 없으니 <b>ESC로 끝내야</b> <code>output.avi</code>가 완성된다. 좌우가 거울처럼 보이게 하려면 읽은 직후 <code>flip(frame, frame, 1);</code>. 저장한 영상이 빨리 감기처럼 보이면 <code>waitKey(delay)</code>를 <code>waitKey(1)</code>로 — 웹캠은 <code>cap &gt;&gt; frame</code>이 이미 다음 프레임을 기다린다.</div>
 <div class="card" id="s3"><div class="card-h"><span class="t">키보드로 값 증가/감소/복원 (waitKey 루프)</span><button class="copy">복사</button></div><!--file:src/skeleton/s3_keyboard.cpp--></div>
 <div class="card" id="s4"><div class="card-h"><span class="t">마우스 — 드래그 ROI(잔상 없음) · 점 클릭 수집</span><button class="copy">복사</button></div><!--file:src/skeleton/s4_mouse.cpp--></div>
 <div class="card" id="s5"><div class="card-h"><span class="t">트랙바로 값 조절</span><button class="copy">복사</button></div><!--file:src/skeleton/s5_trackbar.cpp--></div>
@@ -168,6 +171,7 @@
 <div class="card" id="p5"><div class="card-h"><span class="t">예상 5 — 노이즈 추가 후 4가지 필터 비교 <span class="tag">키보드 · 7장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_noise_filter.cpp--></div>
 <div class="card" id="p6"><div class="card-h"><span class="t">예상 6 — 두 영상 블렌딩 비율 키보드 조절 <span class="tag">키보드 · 6장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_blend_keyboard.cpp--></div>
 <div class="card" id="p7"><div class="card-h"><span class="t">예상 7 — 평활화·스트레칭 전후 히스토그램 비교 <span class="tag">마우스 · 5장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_equalize_compare.cpp--></div>
+<div class="card" id="p8"><div class="card-h"><span class="t">예상 8 — 재생 중 동영상에서 드래그한 영역만 모자이크 + 저장 <span class="tag">마우스 · 동영상 · 7장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_video_mouse_mosaic.cpp--></div>
 
 <h2 id="trap">6. 에러·함정 사전</h2>
 <table>
