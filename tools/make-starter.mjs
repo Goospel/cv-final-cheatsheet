@@ -1,5 +1,5 @@
 // Writes starter/cvexam/{cvexam.sln, Q1..Q3/Q?.vcxproj, Q?/main.cpp} with CRLF line endings.
-// The zip (starter.zip) is made by tools/test-starter.ps1 after it builds and runs the solution.
+// The zip (starter.zip) is made by tools/test-starter.ps1 and copied into the repo only when every check passes.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
