@@ -37,6 +37,17 @@
   ol.steps li, ul.check li { margin:4px 0; }
   ul.check { list-style:none; padding-left:0; }
   ul.check li::before { content:"☐ "; }
+  .step { display:flex; gap:14px; background:#fff; border:1px solid var(--line); border-radius:6px; padding:12px 16px; margin:12px 0; }
+  .step .num { flex:none; width:34px; height:34px; border-radius:50%; background:var(--acc); color:#fff; font-weight:bold; display:flex; align-items:center; justify-content:center; font-size:18px; }
+  .step .body { flex:1; min-width:0; }
+  .step h3 { margin:4px 0 6px; }
+  .step ol, .step ul { margin:4px 0; padding-left:20px; }
+  .step li { margin:5px 0; }
+  .time { font-size:12px; font-weight:normal; color:var(--sub); border:1px solid var(--line); border-radius:10px; padding:0 8px; margin-left:6px; }
+  .note { color:var(--sub); font-size:13px; }
+  details { background:#fff; border:1px solid var(--line); border-radius:6px; padding:10px 16px; margin:12px 0; }
+  summary { cursor:pointer; }
+  a code { color:var(--acc); word-break:break-all; }
   .tag { display:inline-block; font-size:12px; padding:0 6px; border:1px solid var(--line); border-radius:10px; color:var(--sub); margin-left:4px; }
   @media (max-width:900px) { nav { position:static; width:auto; } main { margin:0; padding:16px; } }
 </style>
@@ -45,7 +56,8 @@
 <nav>
   <b>시작</b>
   <a href="#find">문제 → 어디 보나</a>
-  <a href="#setup">1. 시험 시작 5분</a>
+  <a href="#setup">1. 환경 만들기 (10분)</a>
+  <a href="#setup-fix">1-1. 설정이 막히면</a>
   <a href="#submit">2. 제출 전 점검</a>
   <a href="#doc">2-1. 설명 문서 틀</a>
   <b>뼈대 (복사 → 채우기)</b>
@@ -94,23 +106,74 @@
 <tr><td>이동 · 회전 · 확대/축소 · 대칭 · 전단 · 어파인 · 투시</td><td>—</td><td><a href="#ch08">8장</a></td><td><a href="#p1">예상 1</a> · <a href="#p4">예상 4</a></td></tr>
 </table>
 
-<h2 id="setup">1. 시험 시작 5분 — 프로젝트 만들기</h2>
-<p>중간고사 때 시험장 PC의 OpenCV는 <code>C:\Users\HOSEO\Desktop\opencv</code>에 있었다. 아래 <code>&lt;opencv&gt;</code>는 그 폴더다. <b>탐색기로 먼저 열어 실제 폴더 이름을 확인</b>한다(<code>vc15</code>/<code>vc16</code>/<code>vc17</code>, lib 파일 이름의 버전 숫자).</p>
-<ol class="steps">
-<li>VS → 새 프로젝트 → <b>빈 프로젝트(C++)</b>, 이름 <code>학번_Q1</code>.</li>
-<li>위쪽 도구 모음을 <b>Debug | x64</b>로 맞춘다(Win32면 링크 에러).</li>
-<li>프로젝트 우클릭 → 속성 → 위쪽 <b>구성: 모든 구성 / 플랫폼: x64</b>:
-  <table>
-  <tr><td>C/C++ → 일반 → 추가 포함 디렉터리</td><td><code>&lt;opencv&gt;\build\include</code></td></tr>
-  <tr><td>링커 → 일반 → 추가 라이브러리 디렉터리</td><td><code>&lt;opencv&gt;\build\x64\vc16\lib</code> (vc 숫자는 실제 폴더대로)</td></tr>
-  <tr><td>링커 → 입력 → 추가 종속성 (구성: <b>Debug</b>)</td><td><code>opencv_world4XXd.lib</code> — lib 폴더의 <b>d 붙은</b> 파일 이름 그대로 (예: <code>opencv_world4100d.lib</code>). <b>.dll을 넣지 말 것</b></td></tr>
-  <tr><td>디버깅 → 환경</td><td><code>PATH=&lt;opencv&gt;\build\x64\vc16\bin;%PATH%</code></td></tr>
-  </table></li>
-<li>소스 파일 우클릭 → 추가 → 새 항목 → <code>main.cpp</code> → 아래 뼈대를 붙여 넣는다.</li>
-<li><b>영상·동영상 파일은 <code>.vcxproj</code>가 있는 프로젝트 폴더에 복사</b>한다(VS에서 F5로 실행하면 그 폴더가 작업 폴더).</li>
-<li>F5 → 창이 뜨면 설정 끝. <b>두 번째 문제는 솔루션 우클릭 → 추가 → 새 프로젝트</b>로 따로 만들고 3번을 반복, 실행할 프로젝트를 우클릭 → <b>시작 프로젝트로 설정</b>.</li>
+<h2 id="setup">1. 시험 시작 — 환경 만들기 (목표 10분)</h2>
+<p>중간고사 때 시험장 PC에는 <b>OpenCV가 없었고 VS도 설정이 안 돼 있었다.</b> 아래 ①~④를 순서대로 하면 프로젝트 속성을 하나도 만지지 않고 F5까지 간다. <b>①의 다운로드를 걸어 놓고 기다리는 동안 ②를 한다.</b></p>
+
+<div class="step"><div class="num">①</div><div class="body">
+<h3>OpenCV 받아서 <code>C:\</code>에 풀기 <span class="time">다운로드 2~5분 + 풀기 1분</span></h3>
+<ol>
+<li>이 링크를 연다(다운로드가 바로 시작, 186MB):<br><a href="https://github.com/opencv/opencv/releases/download/5.0.0/opencv-5.0.0-windows.exe"><code>https://github.com/opencv/opencv/releases/download/5.0.0/opencv-5.0.0-windows.exe</code></a><br><span class="note">이 사이트 코드를 검증한 버전. 안 열리면 <a href="https://github.com/opencv/opencv/releases">릴리스 목록</a>에서 <code>opencv-4.x.x-windows.exe</code>(4.13·4.14)도 된다 — arm64 아닌 것.</span></li>
+<li>받은 exe 실행. 「Windows의 PC 보호」 파란 창이 뜨면 <b>추가 정보 → 실행</b>.</li>
+<li>「Extract to:」 칸을 지우고 <code>C:\</code> 입력 → <b>Extract</b>. 끝나면 <code>C:\opencv\build</code>가 생긴다.<br><span class="note"><code>C:\</code>에 권한이 없다고 나오면 칸을 그대로 두고 Extract — 다운로드 폴더나 바탕화면에 풀어도 ②의 시작 프로젝트가 알아서 찾는다.</span></li>
 </ol>
-<div class="box">버전 확인: lib 파일 이름이 <code>opencv_world4xx</code>면 4.x, <code>opencv_world5xx</code>면 5.x. 이 사이트의 코드는 맨 위의 <code>#if __has_include(&lt;opencv2/geometry.hpp&gt;)</code> 세 줄 덕에 둘 다 빌드된다 — <b>지우지 말 것</b>.</div>
+</div></div>
+
+<div class="step"><div class="num">②</div><div class="body">
+<h3>시작 프로젝트 받기 <span class="time">30초</span></h3>
+<ol>
+<li><a href="https://goospel.github.io/cv-final-cheatsheet/starter.zip"><b>starter.zip 받기</b></a> (6KB) <span class="note">— 안 받아지면 <a href="https://github.com/Goospel/cv-final-cheatsheet/raw/main/starter.zip">GitHub에서 직접</a></span></li>
+<li>압축을 <b>바탕화면</b>에 푼다 → <code>cvexam</code> 폴더.<br><span class="note">안에 든 것: <code>cvexam.sln</code>(솔루션) · <code>Q1</code> <code>Q2</code> <code>Q3</code>(문제마다 프로젝트 하나 — <code>main</code> 중복 사고가 날 수 없다) · <code>opencv.props</code>(OpenCV 자동 설정: 포함·라이브러리 경로, lib 이름, DLL 경로를 스스로 찾음)</span></li>
+</ol>
+</div></div>
+
+<div class="step"><div class="num">③</div><div class="body">
+<h3>열고 F5로 확인 <span class="time">1분</span></h3>
+<ol>
+<li><code>cvexam.sln</code> 더블클릭(또는 VS → 파일 → 열기 → 프로젝트/솔루션). 「솔루션 대상 변경」·「업그레이드」 창이 뜨면 <b>확인</b>.</li>
+<li>위쪽 도구 모음이 <b>Debug | x64</b>인지 본다.</li>
+<li><b>F5</b> → 초록 창에 <code>OpenCV 5.0.0 OK</code>가 3초 뜨면 <b>설정 끝</b>. 아래 「출력」 창의 <code>OpenCV: C:\opencv\build | vc16 | …</code> 줄이 찾은 위치다.</li>
+</ol>
+</div></div>
+
+<div class="step"><div class="num">④</div><div class="body">
+<h3>문제 풀기</h3>
+<ul>
+<li>솔루션 탐색기 → <code>Q1</code> → <code>main.cpp</code> 내용을 <b>전부 지우고</b> 뼈대나 답안을 붙여 넣는다.</li>
+<li><b>영상·동영상 파일은 <code>Q1</code> 폴더(<code>main.cpp</code> 옆)에 복사</b>한다. F5는 그 폴더에서 실행된다.</li>
+<li>2번 문제: <code>Q2</code> 우클릭 → <b>시작 프로젝트로 설정</b> → 같은 방식. F5는 굵게 표시된 프로젝트를 실행한다.</li>
+<li>제출: <code>cvexam</code> 폴더를 통째로 압축하되 <code>.vs</code>·<code>x64</code> 폴더는 빼고(용량 대부분), 이름을 <code>학번_이름.zip</code>으로.</li>
+</ul>
+</div></div>
+
+<h3 id="setup-fix">설정이 막히면</h3>
+<table>
+<tr><th>증상</th><th>처방</th></tr>
+<tr><td><code>.sln</code>을 열 때 「C++ 워크로드를 설치하라」, 또는 새 프로젝트 목록에 C++가 없음</td><td>VS에 C++ 도구가 없다. 시작 메뉴 → <b>Visual Studio Installer</b> → 수정 → 「<b>C++를 사용한 데스크톱 개발</b>」 체크 → 수정. 10~20분 걸리니 <b>보이는 즉시 시작</b>하고 그동안 ①을 한다.</td></tr>
+<tr><td>빌드 오류 <code>OpenCV not found</code></td><td>OpenCV를 못 찾았다. <code>C:\opencv\build\include</code> 폴더가 있는지 탐색기로 본다. 다른 곳에 풀었으면 그 <code>opencv</code> 폴더를 통째로 <code>C:\</code>로 옮긴다.</td></tr>
+<tr><td>빌드 오류 <code>no x64 opencv_world</code></td><td>도구 모음이 x64가 아니거나 arm64용 OpenCV를 받았다. <b>Debug | x64</b>로 바꾸고, 받은 파일 이름이 <code>…-windows.exe</code>(arm64 아님)인지 본다.</td></tr>
+<tr><td><code>MSB8036 Windows SDK 버전을 찾을 수 없습니다</code> / <code>MSB8020 빌드 도구를 찾을 수 없습니다</code></td><td>솔루션 우클릭 → <b>솔루션 대상 변경</b> → 확인 (설치된 최신 SDK·도구로 맞춘다)</td></tr>
+<tr><td>실행하자마자 「<code>opencv_world….dll</code>이 없어」</td><td>VS를 완전히 닫았다 다시 열고 F5. 그래도면 <code>C:\opencv\build\x64\vc16\bin</code>의 <code>.dll</code>을 전부 <code>cvexam\x64\Debug</code> 폴더에 복사.</td></tr>
+<tr><td>GitHub 다운로드가 막힘</td><td><a href="https://sourceforge.net/projects/opencvlibrary/files/">SourceForge 미러</a>에서 같은 이름의 <code>…-windows.exe</code>.</td></tr>
+</table>
+
+<details id="setup-manual"><summary><b>B안 — starter.zip을 못 쓸 때: 빈 프로젝트를 손으로 설정</b> (눌러서 펼치기, 5분)</summary>
+<p><code>&lt;opencv&gt;</code> = ①에서 푼 <code>opencv\build</code> 폴더(예: <code>C:\opencv\build</code>). 먼저 탐색기로 <code>&lt;opencv&gt;\x64</code>를 열어 <b>vc 폴더 이름</b>(<code>vc16</code>/<code>vc17</code>)과 그 안 <code>lib</code>의 <b>d로 끝나는 lib 파일 이름</b>(예: <code>opencv_world500d.lib</code>)을 메모해 둔다.</p>
+<ol class="steps">
+<li>VS → 새 프로젝트 → <b>빈 프로젝트(C++)</b>, 이름 <code>Q1</code>, 위치는 바탕화면.</li>
+<li>위쪽 도구 모음을 <b>Debug | x64</b>로.</li>
+<li>프로젝트 우클릭 → 속성. 창 맨 위를 <b>구성: Debug / 플랫폼: x64</b>로 맞추고 네 칸을 채운다:
+  <table>
+  <tr><td>C/C++ → 일반 → 추가 포함 디렉터리</td><td><code>&lt;opencv&gt;\include</code></td></tr>
+  <tr><td>링커 → 일반 → 추가 라이브러리 디렉터리</td><td><code>&lt;opencv&gt;\x64\vc16\lib</code> (vc 숫자는 메모한 대로)</td></tr>
+  <tr><td>링커 → 입력 → 추가 종속성</td><td>메모한 <code>opencv_world500d.lib</code>를 맨 앞에 쓰고 <code>;</code> — <b>.dll을 넣지 말 것</b>(넣으면 <code>LNK1104</code>)</td></tr>
+  <tr><td>디버깅 → 환경</td><td><code>PATH=&lt;opencv&gt;\x64\vc16\bin;%PATH%</code></td></tr>
+  </table>
+  <span class="note">C/C++ 메뉴가 안 보이면 아직 .cpp가 없어서다 — 4번을 먼저 하고 다시 연다.</span></li>
+<li>소스 파일 우클릭 → 추가 → 새 항목 → <code>main.cpp</code> → 뼈대 붙여 넣기 → F5.</li>
+<li>두 번째 문제: 솔루션 우클릭 → 추가 → 새 프로젝트 → 3번 반복 → 우클릭 → 시작 프로젝트로 설정.</li>
+</ol>
+</details>
+<div class="box">버전: lib 이름이 <code>opencv_world4xx</code>면 4.x, <code>opencv_world5xx</code>면 5.x. 이 사이트의 코드는 맨 위의 <code>#if __has_include(&lt;opencv2/geometry.hpp&gt;)</code> 세 줄 덕에 둘 다 빌드된다 — <b>지우지 말 것</b>.</div>
 
 <h2 id="submit">2. 제출 전 점검 (끝나기 15분 전)</h2>
 <ul class="check">

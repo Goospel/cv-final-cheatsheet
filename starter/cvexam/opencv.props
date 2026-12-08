@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  OpenCV auto setup for every project in this solution (imported by Q1/Q2/Q3).
+  Finds OpenCV's "build" folder in this order: OPENCV_DIR env var, C:\opencv, Desktop\opencv,
+  Downloads\opencv, C:\Users\HOSEO\Desktop\opencv. Picks vc17/vc16/vc15 and the opencv_world*.lib
+  that exists there, so any 4.x / 5.x version works without editing.
+  To force a folder: change CvRoot below, e.g. <CvRoot>D:\opencv\build</CvRoot>
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="UserMacros">
+    <CvRoot Condition="'$(CvRoot)'=='' and '$(OPENCV_DIR)'!='' and Exists('$(OPENCV_DIR)\include\opencv2\opencv.hpp')">$(OPENCV_DIR)</CvRoot>
+    <CvRoot Condition="'$(CvRoot)'=='' and Exists('C:\opencv\build\include\opencv2\opencv.hpp')">C:\opencv\build</CvRoot>
+    <CvRoot Condition="'$(CvRoot)'=='' and Exists('$(USERPROFILE)\Desktop\opencv\build\include\opencv2\opencv.hpp')">$(USERPROFILE)\Desktop\opencv\build</CvRoot>
+    <CvRoot Condition="'$(CvRoot)'=='' and Exists('$(USERPROFILE)\Downloads\opencv\build\include\opencv2\opencv.hpp')">$(USERPROFILE)\Downloads\opencv\build</CvRoot>
+    <CvRoot Condition="'$(CvRoot)'=='' and Exists('C:\Users\HOSEO\Desktop\opencv\build\include\opencv2\opencv.hpp')">C:\Users\HOSEO\Desktop\opencv\build</CvRoot>
+
+    <CvVc Condition="'$(CvRoot)'!='' and Exists('$(CvRoot)\x64\vc17\lib')">vc17</CvVc>
+    <CvVc Condition="'$(CvRoot)'!='' and '$(CvVc)'=='' and Exists('$(CvRoot)\x64\vc16\lib')">vc16</CvVc>
+    <CvVc Condition="'$(CvRoot)'!='' and '$(CvVc)'=='' and Exists('$(CvRoot)\x64\vc15\lib')">vc15</CvVc>
+    <CvLibDir>$(CvRoot)\x64\$(CvVc)\lib</CvLibDir>
+    <CvBinDir>$(CvRoot)\x64\$(CvVc)\bin</CvBinDir>
+
+    <CvLibDebug Condition="'$(CvVc)'!=''">$([System.IO.Directory]::GetFiles('$(CvLibDir)', 'opencv_world*d.lib'))</CvLibDebug>
+    <CvLib Condition="'$(Configuration)'=='Debug'">$(CvLibDebug)</CvLib>
+    <CvLib Condition="'$(Configuration)'!='Debug'">$(CvLibDebug.Replace('d.lib', '.lib'))</CvLib>
+
+    <!-- F5: find the OpenCV DLLs, and run in the project folder (put images/videos next to main.cpp) -->
+    <LocalDebuggerEnvironment>PATH=$(CvBinDir);%PATH%</LocalDebuggerEnvironment>
+    <LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(CvRoot)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>$(CvLib);%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <Target Name="CvCheck" BeforeTargets="ClCompile">
+    <Error Condition="'$(CvRoot)'==''" Text="OpenCV not found. Extract opencv-x.x.x-windows.exe to C:\ (so that C:\opencv\build exists), or set CvRoot in opencv.props." />
+    <Error Condition="'$(CvLib)'=='' or !Exists('$(CvLib)')" Text="OpenCV found at $(CvRoot) but no x64 opencv_world*.lib under $(CvLibDir). Platform must be x64." />
+    <Message Importance="high" Text="OpenCV: $(CvRoot) | $(CvVc) | $(CvLib)" />
+  </Target>
+</Project>
