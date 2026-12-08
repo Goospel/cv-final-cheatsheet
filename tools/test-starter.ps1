@@ -35,13 +35,15 @@ $cleanPath = ($env:PATH -split ';' | Where-Object { $_ -and $_ -notmatch 'opencv
 $added = ($envProp -replace '^PATH=', '') -replace '%PATH%', $cleanPath
 function RunQ1($path) {
     $psi = New-Object Diagnostics.ProcessStartInfo $exe
-    $psi.UseShellExecute = $false; $psi.RedirectStandardOutput = $true; $psi.WorkingDirectory = (Split-Path $exe)
+    $psi.UseShellExecute = $false; $psi.RedirectStandardOutput = $true; $psi.WorkingDirectory = $wd   # = F5
     $psi.EnvironmentVariables["PATH"] = $path
     $p = [Diagnostics.Process]::Start($psi); $out = $p.StandardOutput.ReadToEnd(); $p.WaitForExit(20000) | Out-Null
     return @($p.ExitCode, $out.Trim())
 }
 $r = RunQ1 $added
 Check (($r[0] -eq 0) -and ($r[1] -match '(?m)^OpenCV \d+\.\d+\.\d+ OK\r?$')) "Q1.exe runs with F5 PATH (exit $($r[0]), '$(($r[1] -split "`n")[0].Trim())')"
+$want = "Put image/video files in: " + $wd.TrimEnd('\')
+Check ($r[1] -match ('(?m)^' + [regex]::Escape($want) + '\\?\r?$')) "Q1.exe tells where to put data files ('$want')"
 $r = RunQ1 $cleanPath
 Check ($r[0] -ne 0) "negative: Q1.exe without OpenCV on PATH fails (exit $($r[0]))"
 

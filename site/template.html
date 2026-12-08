@@ -133,7 +133,7 @@
 <ol>
 <li><code>cvexam.sln</code> 더블클릭(또는 VS → 파일 → 열기 → 프로젝트/솔루션). 「솔루션 대상 변경」·「업그레이드」·「보안 경고(신뢰할 수 없는 원본)」 창이 뜨면 <b>확인</b>.</li>
 <li>위쪽 도구 모음이 <b>Debug | x64</b>인지 본다.</li>
-<li><b>F5</b> → 초록 창에 <code>OpenCV 5.0.0 OK</code>가 3초 뜨면 <b>설정 끝</b>. 찾은 위치는 아래 「출력」 창에서 출력 보기를 <b>빌드</b>로 고르면 <code>OpenCV: C:\opencv\build | vc16 | …</code> 줄에 있다.<br><span class="note">콘솔에 <code>[ INFO ] … FAILED</code> 줄이 몇 개 나와도 정상(OpenCV가 선택 DLL을 찾아보는 기록).</span></li>
+<li><b>F5</b> → 초록 창에 <code>OpenCV 5.0.0 OK</code>가 5초 뜨면 <b>설정 끝</b>. 그 아래 줄(콘솔에도 <code>Put image/video files in: …</code>)이 <b>이미지·동영상을 넣을 폴더</b>다. 찾은 위치는 아래 「출력」 창에서 출력 보기를 <b>빌드</b>로 고르면 <code>OpenCV: C:\opencv\build | vc16 | …</code> 줄에 있다.<br><span class="note">콘솔에 <code>[ INFO ] … FAILED</code> 줄이 몇 개 나와도 정상(OpenCV가 선택 DLL을 찾아보는 기록).</span></li>
 </ol>
 </div></div>
 
@@ -141,7 +141,7 @@
 <h3>문제 풀기</h3>
 <ul>
 <li>솔루션 탐색기 → <code>Q1</code> → <code>main.cpp</code> 내용을 <b>전부 지우고</b> 뼈대나 답안을 붙여 넣는다.</li>
-<li><b>영상·동영상 파일은 <code>Q1</code> 폴더(<code>main.cpp</code> 옆)에 복사</b>한다. F5는 그 폴더에서 실행된다.</li>
+<li><b>이미지·동영상 파일은 딱 한 곳, <code>main.cpp</code>가 있는 <code>Q1</code> 폴더에 복사</b>한다. 솔루션 탐색기에서 <code>Q1</code> 우클릭 → <b>파일 탐색기에서 폴더 열기</b> → 열린 창에 붙여 넣기. 코드에는 <code>imread("lenna.png")</code>처럼 <b>파일 이름만</b> 쓴다.<br><span class="note"><code>x64\Debug</code>(exe 있는 곳)나 <code>cvexam</code> 맨 위 폴더가 아니다. F5·Ctrl+F5는 <code>Q1</code> 폴더에서 실행된다. Q2 문제면 <code>Q2</code> 폴더.</span></li>
 <li>2번 문제: <code>Q2</code> 우클릭 → <b>시작 프로젝트로 설정</b> → 같은 방식. F5는 굵게 표시된 프로젝트를 실행한다.</li>
 <li>제출: <code>cvexam</code> 폴더를 통째로 압축하되 <code>.vs</code> 폴더와 <b>모든</b> <code>x64</code> 폴더(<code>cvexam\x64</code>, <code>Q1\x64</code> …)는 빼고(용량 대부분), 이름을 <code>학번_이름.zip</code>으로.</li>
 </ul>
@@ -155,6 +155,7 @@
 <tr><td>빌드 오류 <code>no x64 opencv_world</code></td><td>도구 모음이 x64가 아니거나 arm64용 OpenCV를 받았다. <b>Debug | x64</b>로 바꾸고, 받은 파일 이름이 <code>…-windows.exe</code>(arm64 아님)인지 본다.</td></tr>
 <tr><td><code>MSB8036 Windows SDK 버전을 찾을 수 없습니다</code> / <code>MSB8020 빌드 도구를 찾을 수 없습니다</code></td><td>솔루션 우클릭 → <b>솔루션 대상 변경</b> → 확인 (설치된 최신 SDK·도구로 맞춘다)</td></tr>
 <tr><td>실행하자마자 「<code>opencv_world….dll</code>이 없어」</td><td>VS를 완전히 닫았다 다시 열고 F5. 그래도면 출력 창 <code>OpenCV:</code> 줄의 경로 아래 <code>x64\vc16\bin</code>(또는 vc17)의 <code>.dll</code>을 전부 <code>cvexam\x64\Debug</code> 폴더에 복사.</td></tr>
+<tr><td><code>Image load failed!</code> / <code>Video open failed!</code></td><td>파일이 실행 폴더에 없다. ① F5 확인 창에 나온 폴더(= <code>Q1</code> 우클릭 → 파일 탐색기에서 폴더 열기)에 파일이 있는지 본다. ② 탐색기가 확장자를 숨겨 <code>lenna.png.png</code>나 <code>.jpg</code>인 경우가 많다 — 탐색기 <b>보기 → 파일 확장명</b> 켜고 코드의 이름과 똑같은지. ③ 그래도 안 되면 전체 경로로: <code>imread("C:/Users/HOSEO/Desktop/lenna.png")</code> (<code>/</code> 또는 <code>\\</code>).</td></tr>
 <tr><td>GitHub 다운로드가 막힘</td><td><a href="https://sourceforge.net/projects/opencvlibrary/files/">SourceForge 미러</a>에서 같은 이름의 <code>…-windows.exe</code>.</td></tr>
 </table>
 
@@ -171,7 +172,7 @@
   <tr><td>디버깅 → 환경</td><td><code>PATH=&lt;opencv&gt;\x64\vc16\bin;%PATH%</code></td></tr>
   </table>
   <span class="note">C/C++ 메뉴가 안 보이면 아직 .cpp가 없어서다 — 4번을 먼저 하고 다시 연다.</span></li>
-<li>소스 파일 우클릭 → 추가 → 새 항목 → <code>main.cpp</code> → 뼈대 붙여 넣기 → F5.</li>
+<li>소스 파일 우클릭 → 추가 → 새 항목 → <code>main.cpp</code> → 뼈대 붙여 넣기 → F5. 이미지·동영상은 여기서도 <b><code>main.cpp</code>가 있는 폴더</b>(프로젝트 우클릭 → 파일 탐색기에서 폴더 열기).</li>
 <li>두 번째 문제: 솔루션 우클릭 → 추가 → 새 프로젝트 → 3번 반복 → 우클릭 → 시작 프로젝트로 설정.</li>
 </ol>
 </details>
