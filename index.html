@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>컴퓨터비전 기말 실기 — 시험장 정리</title>
+<style>
+  :root { --ink:#1d232b; --sub:#5b6573; --line:#dfe3e8; --bg:#f6f7f9; --acc:#0b6bcb; --warn:#b4231a; --ok:#1f7a3a; --code:#16191d; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.6 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; color:var(--ink); background:var(--bg); }
+  nav { position:fixed; top:0; left:0; bottom:0; width:240px; overflow:auto; background:#fff; border-right:1px solid var(--line); padding:16px 14px; font-size:14px; }
+  nav b { display:block; margin:14px 0 4px; color:var(--sub); font-size:12px; }
+  nav a { display:block; color:var(--ink); text-decoration:none; padding:2px 6px; border-radius:4px; }
+  nav a:hover { background:#eef3fb; color:var(--acc); }
+  main { margin-left:240px; padding:24px 36px 120px; max-width:1100px; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  h2 { font-size:20px; margin:48px 0 12px; padding-top:12px; border-top:2px solid var(--ink); }
+  h3 { font-size:16px; margin:28px 0 8px; }
+  p.lead { color:var(--sub); margin:0 0 16px; }
+  table { border-collapse:collapse; width:100%; background:#fff; font-size:14px; margin:8px 0 16px; }
+  th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
+  th { background:#eef1f4; }
+  code { font-family:Consolas,"D2Coding",monospace; font-size:13px; }
+  td code, li code, p code { background:#eef1f4; padding:1px 4px; border-radius:3px; }
+  pre { margin:0; background:var(--code); color:#e6e6e6; padding:14px 16px; overflow:auto; border-radius:0 0 6px 6px; }
+  pre code { font-size:13px; line-height:1.5; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:6px; margin:12px 0 18px; }
+  .card-h { display:flex; align-items:center; gap:10px; padding:8px 12px; border-bottom:1px solid var(--line); }
+  .card-h .t { font-weight:bold; flex:1; }
+  .card-h .id { color:var(--sub); font:12px Consolas,monospace; }
+  button.copy { font:inherit; font-size:13px; padding:3px 12px; border:1px solid var(--acc); color:var(--acc); background:#fff; border-radius:4px; cursor:pointer; }
+  button.copy.done { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .box { background:#fff; border-left:4px solid var(--acc); padding:10px 14px; margin:12px 0; }
+  .box.warn { border-color:var(--warn); }
+  ol.steps li, ul.check li { margin:4px 0; }
+  ul.check { list-style:none; padding-left:0; }
+  ul.check li::before { content:"☐ "; }
+  .tag { display:inline-block; font-size:12px; padding:0 6px; border:1px solid var(--line); border-radius:10px; color:var(--sub); margin-left:4px; }
+  @media (max-width:900px) { nav { position:static; width:auto; } main { margin:0; padding:16px; } }
+</style>
+</head>
+<body>
+<nav>
+  <b>시작</b>
+  <a href="#find">문제 → 어디 보나</a>
+  <a href="#setup">1. 시험 시작 5분</a>
+  <a href="#submit">2. 제출 전 점검</a>
+  <a href="#doc">2-1. 설명 문서 틀</a>
+  <b>뼈대 (복사 → 채우기)</b>
+  <a href="#s1">영상 읽기·저장</a>
+  <a href="#s2">동영상 재생·저장</a>
+  <a href="#s3">키보드로 값 조절</a>
+  <a href="#s4">마우스 드래그·클릭</a>
+  <a href="#s5">트랙바</a>
+  <b>장별 부품</b>
+  <a href="#ch05">5장 밝기·명암비·히스토그램</a>
+  <a href="#ch06">6장 산술·논리 연산</a>
+  <a href="#ch07">7장 필터링</a>
+  <a href="#ch08">8장 기하학적 변환</a>
+  <b>완성 답안</b>
+  <a href="#mid1">중간 1 ROI 히스토그램</a>
+  <a href="#mid2">중간 2 동영상 명암비</a>
+  <a href="#p1">예상 1 네 점 투시 변환</a>
+  <a href="#p2">예상 2 ROI 블러·모자이크</a>
+  <a href="#p3">예상 3 트랙바 언샤프 동영상</a>
+  <a href="#p4">예상 4 키보드 회전·확대 동영상</a>
+  <a href="#p5">예상 5 노이즈 후 필터 비교</a>
+  <a href="#p6">예상 6 두 영상 블렌딩</a>
+  <a href="#p7">예상 7 평활화 전후 비교</a>
+  <b>막혔을 때</b>
+  <a href="#trap">6. 에러·함정 사전</a>
+</nav>
+<main>
+<h1>컴퓨터비전 기말 실기 — 시험장 정리</h1>
+<p class="lead">C++ · OpenCV · Visual Studio. 모든 완성 코드는 OpenCV 5.0에서 실제로 빌드해 확인한 것이고, 4.x에서도 빌드되게 썼다. <b>문제를 읽으면 → 아래 표에서 뼈대를 고르고 → 소항목 (1)부터 하나씩 돌아가게 만든다.</b></p>
+
+<div class="box warn"><b>중간고사의 교훈:</b> 한 프로젝트에 <code>main</code>이 두 개라 빌드가 실패해 아무것도 실행되지 않았다(<code>LNK2005</code>/<code>LNK1169</code>). <b>문제 하나 = 프로젝트 하나 = <code>int main</code> 하나.</b> 소항목을 다 못 해도 <b>돌아가는 상태로</b> 내면 부분 점수가 남는다 — 안 되는 부분을 통째로 주석 처리하지 말고, 되는 데까지 돌아가게 둔다.</div>
+
+<h2 id="find">문제 → 어디 보나</h2>
+<table>
+<tr><th>문제에 이런 말이 있으면</th><th>뼈대</th><th>부품</th><th>비슷한 완성 답안</th></tr>
+<tr><td>마우스 드래그 · 사각형 영역 · ROI · 잔상</td><td><a href="#s4">마우스</a></td><td><a href="#ch05">히스토그램</a></td><td><a href="#mid1">중간 1</a> · <a href="#p2">예상 2</a></td></tr>
+<tr><td>마우스로 점 찍기 · 네 모서리 · 클릭한 위치</td><td><a href="#s4">마우스</a></td><td><a href="#ch08">투시·어파인</a></td><td><a href="#p1">예상 1</a></td></tr>
+<tr><td>키보드로 증가/감소 · 단계 · r 키로 복원</td><td><a href="#s3">키보드</a></td><td>—</td><td><a href="#mid2">중간 2</a> · <a href="#p4">예상 4</a> · <a href="#p6">예상 6</a></td></tr>
+<tr><td>트랙바 · 슬라이더로 조절</td><td><a href="#s5">트랙바</a></td><td>—</td><td><a href="#p3">예상 3</a></td></tr>
+<tr><td>동영상 재생 · 새 동영상으로 저장 · 같은 크기</td><td><a href="#s2">동영상</a></td><td>—</td><td><a href="#mid2">중간 2</a> · <a href="#p3">예상 3</a> · <a href="#p4">예상 4</a></td></tr>
+<tr><td>밝기 · 명암비 · 포화(0~255) · 히스토그램 · 스트레칭 · 평활화</td><td>—</td><td><a href="#ch05">5장</a></td><td><a href="#mid1">중간 1</a> · <a href="#mid2">중간 2</a> · <a href="#p7">예상 7</a></td></tr>
+<tr><td>덧셈 · 뺄셈 · 차영상 · 블렌딩(가중합) · 마스크 · AND/OR/XOR</td><td>—</td><td><a href="#ch06">6장</a></td><td><a href="#p6">예상 6</a></td></tr>
+<tr><td>블러 · 가우시안 · 샤프닝 · 언샤프 · 노이즈 · 미디안 · 양방향</td><td>—</td><td><a href="#ch07">7장</a></td><td><a href="#p3">예상 3</a> · <a href="#p5">예상 5</a> · <a href="#p2">예상 2</a></td></tr>
+<tr><td>이동 · 회전 · 확대/축소 · 대칭 · 전단 · 어파인 · 투시</td><td>—</td><td><a href="#ch08">8장</a></td><td><a href="#p1">예상 1</a> · <a href="#p4">예상 4</a></td></tr>
+</table>
+
+<h2 id="setup">1. 시험 시작 5분 — 프로젝트 만들기</h2>
+<p>중간고사 때 시험장 PC의 OpenCV는 <code>C:\Users\HOSEO\Desktop\opencv</code>에 있었다. 아래 <code>&lt;opencv&gt;</code>는 그 폴더다. <b>탐색기로 먼저 열어 실제 폴더 이름을 확인</b>한다(<code>vc15</code>/<code>vc16</code>/<code>vc17</code>, lib 파일 이름의 버전 숫자).</p>
+<ol class="steps">
+<li>VS → 새 프로젝트 → <b>빈 프로젝트(C++)</b>, 이름 <code>학번_Q1</code>.</li>
+<li>위쪽 도구 모음을 <b>Debug | x64</b>로 맞춘다(Win32면 링크 에러).</li>
+<li>프로젝트 우클릭 → 속성 → 위쪽 <b>구성: 모든 구성 / 플랫폼: x64</b>:
+  <table>
+  <tr><td>C/C++ → 일반 → 추가 포함 디렉터리</td><td><code>&lt;opencv&gt;\build\include</code></td></tr>
+  <tr><td>링커 → 일반 → 추가 라이브러리 디렉터리</td><td><code>&lt;opencv&gt;\build\x64\vc16\lib</code> (vc 숫자는 실제 폴더대로)</td></tr>
+  <tr><td>링커 → 입력 → 추가 종속성 (구성: <b>Debug</b>)</td><td><code>opencv_world4XXd.lib</code> — lib 폴더의 <b>d 붙은</b> 파일 이름 그대로 (예: <code>opencv_world4100d.lib</code>). <b>.dll을 넣지 말 것</b></td></tr>
+  <tr><td>디버깅 → 환경</td><td><code>PATH=&lt;opencv&gt;\build\x64\vc16\bin;%PATH%</code></td></tr>
+  </table></li>
+<li>소스 파일 우클릭 → 추가 → 새 항목 → <code>main.cpp</code> → 아래 뼈대를 붙여 넣는다.</li>
+<li><b>영상·동영상 파일은 <code>.vcxproj</code>가 있는 프로젝트 폴더에 복사</b>한다(VS에서 F5로 실행하면 그 폴더가 작업 폴더).</li>
+<li>F5 → 창이 뜨면 설정 끝. <b>두 번째 문제는 솔루션 우클릭 → 추가 → 새 프로젝트</b>로 따로 만들고 3번을 반복, 실행할 프로젝트를 우클릭 → <b>시작 프로젝트로 설정</b>.</li>
+</ol>
+<div class="box">버전 확인: lib 파일 이름이 <code>opencv_world4xx</code>면 4.x, <code>opencv_world5xx</code>면 5.x. 이 사이트의 코드는 맨 위의 <code>#if __has_include(&lt;opencv2/geometry.hpp&gt;)</code> 세 줄 덕에 둘 다 빌드된다 — <b>지우지 말 것</b>.</div>
+
+<h2 id="submit">2. 제출 전 점검 (끝나기 15분 전)</h2>
+<ul class="check">
+<li>문제마다 프로젝트를 <b>각각 F5로 실행</b>해 창이 뜨는 것을 눈으로 확인했다 (출력 창 「빌드: 성공 1」).</li>
+<li>프로젝트마다 <code>int main</code>이 <b>하나</b>다. 한 프로젝트에 cpp를 여러 개 둬야 하면 나머지는 파일 우클릭 → 속성 → <b>빌드에서 제외: 예</b>.</li>
+<li>코드가 읽는 입력 파일(영상·동영상)이 zip에 함께 들어간다. 파일 이름이 코드와 같다.</li>
+<li>저장해야 하는 결과(<code>output.avi</code>, <code>result.png</code>)가 실제로 생겼고 재생/열기가 된다.</li>
+<li>설명 문서에 소항목마다 「요구 → 어떻게 했나(핵심 함수) → 실행 캡처」가 있다 (아래 틀).</li>
+<li>zip 이름 <code>학번_이름.zip</code>. <b>솔루션의 <code>.vs</code>·<code>x64</code> 폴더는 빼도 된다</b>(중간고사 zip 316MB의 대부분이 <code>.vs</code> 캐시였다) — 소스·vcxproj·sln·입력 파일·문서는 꼭 넣는다.</li>
+<li>올린 뒤 LMS에서 첨부 파일 이름·크기를 다시 확인했다.</li>
+</ul>
+
+<h3 id="doc">2-1. 설명 문서 틀 (한글/워드에 복사)</h3>
+<div class="card"><div class="card-h"><span class="t">문서 틀</span><button class="copy">복사</button></div><pre><code>학번 이름 — 컴퓨터비전 기말고사
+
+[문제 1] (문제 제목)
+실행 방법: 프로젝트 학번_Q1, 입력 파일 lenna.bmp, 키/마우스 조작: ...
+
+(1) 요구: (문제 문장 요약)
+    구현: (핵심 함수 + 왜) 예) cvtColor(src, gray, COLOR_BGR2GRAY)로 그레이 변환 후 imshow로 출력
+    실행 화면: [캡처]
+(2) 요구: ...
+    구현: ...
+    실행 화면: [캡처]
+...
+미완성/제한 사항: (안 되는 부분을 솔직히 — 되는 부분까지의 점수를 지킨다)
+
+[문제 2] ...</code></pre></div>
+
+<h2 id="skel">3. 뼈대 — 통째로 복사해 시작한다</h2>
+<p>각 뼈대는 그 자체로 빌드·실행되는 완전한 프로그램이다. 상태(값·좌표·ROI)는 <b>전역 변수</b>에 두고 콜백·루프에서 같이 쓴다 — 콜백의 <code>userdata</code> 형 변환은 쓰지 않는다(중간고사에서 <code>VideoCapture</code>를 넘기고 <code>Mat</code>으로 꺼내 죽는 코드가 나왔다).</p>
+<div class="card" id="s1"><div class="card-h"><span class="t">영상 읽기 · 그레이 변환 · 표시 · 저장</span><button class="copy">복사</button></div><pre><code>// 뼈대 1: 영상 읽기 -&gt; 그레이 변환 -&gt; 표시 -&gt; 저장.
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform 등.
+#endif
+#include &lt;iostream&gt;
+using namespace cv;
+using namespace std;
+
+int main()
+{
+    // 영상 읽기 (실행 파일 기준 작업 폴더 = 프로젝트 폴더에 lenna.bmp를 둔다)
+    Mat src = imread("lenna.bmp", IMREAD_COLOR);
+    if (src.empty()) { cerr &lt;&lt; "Image load failed!" &lt;&lt; endl; return -1; }
+
+    // 그레이스케일 변환 (처음부터 그레이로 읽으려면 imread(..., IMREAD_GRAYSCALE))
+    Mat gray;
+    cvtColor(src, gray, COLOR_BGR2GRAY);
+
+    // 여기서 처리 ----------------------------------
+    Mat dst = gray.clone();
+    // ----------------------------------------------
+
+    imshow("src", src);
+    imshow("dst", dst);
+
+    // 결과 저장 (확장자로 형식이 정해진다)
+    if (!imwrite("result.bmp", dst)) cerr &lt;&lt; "imwrite failed!" &lt;&lt; endl;
+
+    waitKey(0);   // 키를 누를 때까지 창 유지.
+    return 0;
+}</code></pre></div>
+<div class="card" id="s2"><div class="card-h"><span class="t">동영상 재생 + 같은 크기·fps로 저장</span><button class="copy">복사</button></div><pre><code>// 뼈대 2: 동영상 프레임 단위 재생 + 같은 크기·fps로 output.avi 저장, ESC 종료.
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform 등.
+#endif
+#include &lt;iostream&gt;
+using namespace cv;
+using namespace std;
+
+int main()
+{
+    VideoCapture cap("stopwatch.avi");   // 카메라면 VideoCapture cap(0);
+    if (!cap.isOpened()) { cerr &lt;&lt; "Video open failed!" &lt;&lt; endl; return -1; }
+
+    // 입력과 같은 크기·fps
+    int w = cvRound(cap.get(CAP_PROP_FRAME_WIDTH));
+    int h = cvRound(cap.get(CAP_PROP_FRAME_HEIGHT));
+    double fps = cap.get(CAP_PROP_FPS);
+    if (fps &lt;= 0) fps = 30;                              // 카메라 등 fps를 못 읽는 경우.
+    int delay = cvRound(1000 / fps);
+
+    // 저장: 코덱 MJPG, 크기는 반드시 실제로 쓰는 프레임과 같게.
+    // 그레이 프레임을 저장하려면 마지막 인자 isColor = false 를 추가한다.
+    VideoWriter writer("output.avi", VideoWriter::fourcc('M', 'J', 'P', 'G'), fps, Size(w, h));
+    if (!writer.isOpened()) { cerr &lt;&lt; "VideoWriter open failed!" &lt;&lt; endl; return -1; }
+
+    Mat frame;
+    while (true) {
+        cap &gt;&gt; frame;
+        if (frame.empty()) break;                        // 영상 끝.
+
+        // 여기서 처리 ------------------------------
+        Mat dst = frame.clone();
+        // ------------------------------------------
+
+        writer &lt;&lt; dst;                                   // 처리한 프레임 저장.
+        imshow("frame", frame);
+        imshow("dst", dst);
+
+        int key = waitKey(delay);
+        if (key == 27) break;                            // ESC
+    }
+    return 0;   // cap, writer는 자동으로 닫힌다.
+}</code></pre></div>
+<div class="card" id="s3"><div class="card-h"><span class="t">키보드로 값 증가/감소/복원 (waitKey 루프)</span><button class="copy">복사</button></div><pre><code>// 뼈대 3: 키보드로 값 증가/감소/리셋, 현재 값을 화면에 putText
+// 예시는 밝기: '+' 증가, '-' 감소, r/R 원래대로, ESC 종료.
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform 등.
+#endif
+#include &lt;iostream&gt;
+using namespace cv;
+using namespace std;
+
+int main()
+{
+    Mat src = imread("lenna.bmp", IMREAD_GRAYSCALE);
+    if (src.empty()) { cerr &lt;&lt; "Image load failed!" &lt;&lt; endl; return -1; }
+
+    int value = 0;   // 키로 바꾸는 값 (루프 밖에 두어야 계속 유지된다)
+    while (true) {
+        // 현재 값으로 결과 만들기 (Mat + Scalar는 0~255로 자동 포화)
+        Mat dst = src + Scalar(value);
+
+        // 현재 값 표시는 결과 복사본에 (결과 자체를 저장할 땐 글자가 안 들어가게)
+        Mat view = dst.clone();
+        putText(view, format("value = %d", value), Point(10, 30), FONT_HERSHEY_SIMPLEX, 1, Scalar(255), 2);
+        imshow("dst", view);
+
+        int key = waitKey(0);                            // 동영상이면 waitKey(delay)
+        if (key == 27) break;                            // ESC
+        else if (key == '+' || key == '=') value += 10;  // '='는 Shift 없이 누른 '+'
+        else if (key == '-') value -= 10;
+        else if (key == 'r' || key == 'R') value = 0;    // 리셋.
+        else if (key == 's' || key == 'S') imwrite("result.bmp", dst);
+    }
+    return 0;
+}</code></pre></div>
+<div class="card" id="s4"><div class="card-h"><span class="t">마우스 — 드래그 ROI(잔상 없음) · 점 클릭 수집</span><button class="copy">복사</button></div><pre><code>// 뼈대 4: 마우스 두 모드.
+//  모드 0(키 '1'): 드래그로 사각형 ROI — 드래그 중 사각형 표시, 잔상 없음.
+//  모드 1(키 '2'): 클릭으로 점 4개 모으기 (투시 변환 등에 사용)
+//  r/R 리셋, ESC 종료.
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform 등.
+#endif
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace cv;
+using namespace std;
+
+// 콜백에서 쓰는 상태는 전역 변수로 (userdata를 쓰면 형 변환 실수가 잦다)
+Mat src;                   // 원본 — 그 위에 직접 그리지 않는다.
+int mode = 0;              // 0: 드래그 ROI, 1: 점 찍기.
+Point startPt;
+bool dragging = false;
+Rect roi;                  // 확정된 ROI
+vector&lt;Point2f&gt; pts;       // 찍은 점들.
+const int N = 4;           // 모을 점 개수.
+
+// 원본 복사본에 현재 상태를 그려서 표시 (잔상이 안 남는 이유: 매번 새 복사본)
+void redraw()
+{
+    Mat view = src.clone();
+    if (roi.area() &gt; 0) rectangle(view, roi, Scalar(0, 0, 255), 2);
+    for (size_t i = 0; i &lt; pts.size(); i++) circle(view, pts[i], 5, Scalar(0, 255, 0), -1);
+    imshow("src", view);
+}
+
+void onMouse(int event, int x, int y, int flags, void*)
+{
+    if (mode == 0) {   // ---- 드래그 ROI ----
+        if (event == EVENT_LBUTTONDOWN) { dragging = true; startPt = Point(x, y); }
+        else if (event == EVENT_MOUSEMOVE &amp;&amp; dragging) {
+            Mat view = src.clone();                      // 매번 원본 복사본에 그림 -&gt; 잔상 없음.
+            rectangle(view, startPt, Point(x, y), Scalar(0, 0, 255), 2);
+            imshow("src", view);
+        }
+        else if (event == EVENT_LBUTTONUP &amp;&amp; dragging) {
+            dragging = false;
+            roi = Rect(startPt, Point(x, y)) &amp; Rect(0, 0, src.cols, src.rows);   // 방향 무관, 영상 밖 잘라냄.
+            if (roi.area() == 0) return;
+            cout &lt;&lt; "ROI = " &lt;&lt; roi &lt;&lt; endl;
+            redraw();
+            imshow("roi", src(roi));                     // ROI 영상: src(roi) (복사본이 필요하면 .clone())
+        }
+    }
+    else {             // ---- 점 N개 찍기 ----
+        if (event == EVENT_LBUTTONDOWN &amp;&amp; (int)pts.size() &lt; N) {
+            pts.push_back(Point2f((float)x, (float)y));
+            cout &lt;&lt; "point " &lt;&lt; pts.size() &lt;&lt; " = (" &lt;&lt; x &lt;&lt; ", " &lt;&lt; y &lt;&lt; ")" &lt;&lt; endl;
+            redraw();
+            if ((int)pts.size() == N) {
+                cout &lt;&lt; "all points collected" &lt;&lt; endl;
+                // 여기서 처리 (예: getPerspectiveTransform(pts, dstPts) -&gt; warpPerspective)
+            }
+        }
+    }
+}
+
+int main()
+{
+    src = imread("lenna.bmp", IMREAD_COLOR);
+    if (src.empty()) { cerr &lt;&lt; "Image load failed!" &lt;&lt; endl; return -1; }
+
+    imshow("src", src);                                  // 창을 먼저 만든 뒤.
+    setMouseCallback("src", onMouse);                    // 콜백 등록.
+
+    while (true) {
+        int key = waitKey(0);
+        if (key == 27) break;                            // ESC
+        else if (key == '1') { mode = 0; cout &lt;&lt; "mode: drag ROI" &lt;&lt; endl; }
+        else if (key == '2') { mode = 1; cout &lt;&lt; "mode: click points" &lt;&lt; endl; }
+        else if (key == 'r' || key == 'R') { roi = Rect(); pts.clear(); redraw(); }
+    }
+    return 0;
+}</code></pre></div>
+<div class="card" id="s5"><div class="card-h"><span class="t">트랙바로 값 조절</span><button class="copy">복사</button></div><pre><code>// 뼈대 5: 트랙바 — 값은 전역 int, 트랙바 콜백에서 결과를 다시 그린다.
+// 예시는 밝기(-100~+100). ESC 종료.
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform 등.
+#endif
+#include &lt;iostream&gt;
+using namespace cv;
+using namespace std;
+
+Mat src;            // 콜백에서 쓰는 영상은 전역으로.
+int brightness = 0; // 트랙바 값 (콜백이 갱신)
+
+// 결과를 다시 계산해서 표시.
+void redraw()
+{
+    Mat dst = src + Scalar(brightness);                  // 0~255 자동 포화.
+    imshow("dst", dst);
+}
+
+// 트랙바를 움직이면 호출: pos = 트랙바 위치(0~200)
+void onBrightness(int pos, void*)
+{
+    brightness = pos - 100;                              // 트랙바는 0부터라 음수는 이렇게 옮긴다.
+    redraw();
+}
+
+int main()
+{
+    src = imread("lenna.bmp", IMREAD_GRAYSCALE);
+    if (src.empty()) { cerr &lt;&lt; "Image load failed!" &lt;&lt; endl; return -1; }
+
+    namedWindow("dst");                                  // 트랙바를 붙일 창을 먼저 만든다.
+    // 값 포인터는 nullptr (4.x에서 포인터 방식은 deprecated 경고), 값은 콜백에서 받는다.
+    createTrackbar("brightness", "dst", nullptr, 200, onBrightness);
+    setTrackbarPos("brightness", "dst", 100);            // 초기 위치 = 가운데(밝기 0)
+    onBrightness(100, 0);                                // 첫 화면 그리기.
+
+    while (true) {
+        int key = waitKey(0);
+        if (key == 27) break;                            // ESC
+    }
+    return 0;
+}</code></pre></div>
+
+<h2 id="parts">4. 장별 부품 — 뼈대 안에 끼워 넣는 조각</h2>
+<p>조각은 함수 단위다. 뼈대의 <code>main</code> 위에 함수를 붙이고, 루프 안에서 부른다.</p>
+<h3 id="ch05">5장 — 밝기 · 명암비 · 히스토그램</h3>
+<div class="card" id="ch05-brightness"><div class="card-h"><span class="t">밝기 조절: 영상 전체를 delta만큼 밝게(+)/어둡게(-) (0~255 자동 포화, 컬러 OK)</span><span class="id">ch05-brightness</span><button class="copy">복사</button></div><pre><code>Mat brightness(const Mat&amp; src, int delta)
+{
+    Mat dst;
+    src.convertTo(dst, -1, 1, delta);   // dst = src + delta (그레이 전용 간단식: Mat dst = src + delta;)
+    return dst;
+}</code></pre></div>
+<div class="card" id="ch05-brightness-loop"><div class="card-h"><span class="t">밝기 조절 직접 구현: 픽셀 for문 + saturate_cast (그레이, 교수 예제 5-3)</span><span class="id">ch05-brightness-loop</span><button class="copy">복사</button></div><pre><code>Mat brightnessLoop(const Mat&amp; src, int delta)
+{
+    Mat dst(src.rows, src.cols, src.type());
+    for (int y = 0; y &lt; src.rows; y++)
+        for (int x = 0; x &lt; src.cols; x++)
+            dst.at&lt;uchar&gt;(y, x) = saturate_cast&lt;uchar&gt;(src.at&lt;uchar&gt;(y, x) + delta);   // 255 넘으면 255, 0 미만이면 0
+    return dst;
+}</code></pre></div>
+<div class="card" id="ch05-contrast"><div class="card-h"><span class="t">명암비 조절: alpha&gt;0 대비 증가, -1&lt;alpha&lt;0 대비 감소 (128 기준, 컬러 OK)</span><span class="id">ch05-contrast</span><button class="copy">복사</button></div><pre><code>Mat contrast(const Mat&amp; src, float alpha)
+{
+    Mat dst;
+    src.convertTo(dst, -1, 1 + alpha, -128 * alpha);   // dst = src + (src - 128) * alpha (교수 예제 5-6)
+    return dst;
+}
+// 그레이 영상이면 교수 예제 그대로 한 줄도 됨: Mat dst = src + (src - 128) * alpha;</code></pre></div>
+<div class="card" id="ch05-calc-hist"><div class="card-h"><span class="t">히스토그램 계산: 그레이 영상 -&gt; 256칸 CV_32FC1 (hist.at&lt;float&gt;(i) = 값 i의 개수)</span><span class="id">ch05-calc-hist</span><button class="copy">복사</button></div><pre><code>Mat calcGrayHist(const Mat&amp; img)
+{
+    CV_Assert(img.type() == CV_8UC1);   // 컬러면 먼저 cvtColor(..., COLOR_BGR2GRAY)
+
+    Mat hist;
+    int channels[] = { 0 };
+    int dims = 1;
+    const int histSize[] = { 256 };
+    float graylevel[] = { 0, 256 };
+    const float* ranges[] = { graylevel };
+
+    calcHist(&amp;img, 1, channels, noArray(), hist, dims, histSize, ranges);
+    return hist;   // 4.x는 256x1, 5.0은 1x256 -&gt; 읽을 때는 꼭 hist.at&lt;float&gt;(i)
+}</code></pre></div>
+<div class="card" id="ch05-hist-image"><div class="card-h"><span class="t">히스토그램 막대그래프 영상(256x100): imshow("hist", getGrayHistImage(calcGrayHist(src)));</span><span class="id">ch05-hist-image</span><button class="copy">복사</button></div><pre><code>Mat getGrayHistImage(const Mat&amp; hist)
+{
+    CV_Assert(hist.type() == CV_32FC1 &amp;&amp; hist.total() == 256);   // 교재의 Size(1,256) 비교는 5.0에서 실패 -&gt; total()
+
+    double histMax;
+    minMaxLoc(hist, 0, &amp;histMax);   // 가장 큰 칸 = 높이 100
+
+    Mat imgHist(100, 256, CV_8UC1, Scalar(255));
+    for (int i = 0; i &lt; 256; i++) {
+        line(imgHist, Point(i, 100),
+            Point(i, 100 - cvRound(hist.at&lt;float&gt;(i) * 100 / histMax)), Scalar(0));
+    }
+    return imgHist;
+}</code></pre></div>
+<div class="card" id="ch05-stretch"><div class="card-h"><span class="t">히스토그램 스트레칭: 최솟값-&gt;0, 최댓값-&gt;255로 늘리기 (교수 예제 5-9)</span><span class="id">ch05-stretch</span><button class="copy">복사</button></div><pre><code>Mat stretch(const Mat&amp; src)
+{
+    double gmin, gmax;
+    minMaxLoc(src, &amp;gmin, &amp;gmax);
+    Mat dst = (src - gmin) * 255 / (gmax - gmin);
+    return dst;
+}
+// 한 줄 대안: normalize(src, dst, 0, 255, NORM_MINMAX);</code></pre></div>
+<div class="card" id="ch05-ends-in"><div class="card-h"><span class="t">엔드인 탐색 스트레칭: low 이하 0, high 이상 255, 사이는 직선 (low &lt; high)</span><span class="id">ch05-ends-in</span><button class="copy">복사</button></div><pre><code>Mat endsInStretch(const Mat&amp; src, int low, int high)
+{
+    Mat dst;
+    double scale = 255.0 / (high - low);
+    src.convertTo(dst, -1, scale, -low * scale);   // 범위 밖은 포화되어 0 또는 255
+    return dst;
+}</code></pre></div>
+<div class="card" id="ch05-equalize"><div class="card-h"><span class="t">히스토그램 평활화: 그레이 영상 명암 분포를 고르게 (equalizeHist)</span><span class="id">ch05-equalize</span><button class="copy">복사</button></div><pre><code>Mat equalizeGray(const Mat&amp; src)
+{
+    Mat dst;
+    equalizeHist(src, dst);   // 입력은 CV_8UC1만 (컬러는 아래 ch05-equalize-color)
+    return dst;
+}</code></pre></div>
+<div class="card" id="ch05-equalize-color"><div class="card-h"><span class="t">컬러 영상 평활화: YCrCb로 바꿔 밝기(Y)만 평활화 (색 유지)</span><span class="id">ch05-equalize-color</span><button class="copy">복사</button></div><pre><code>Mat equalizeColor(const Mat&amp; src)
+{
+    Mat ycrcb;
+    cvtColor(src, ycrcb, COLOR_BGR2YCrCb);
+    vector&lt;Mat&gt; planes;
+    split(ycrcb, planes);
+    equalizeHist(planes[0], planes[0]);   // planes[0] = Y(밝기)
+    merge(planes, ycrcb);
+    Mat dst;
+    cvtColor(ycrcb, dst, COLOR_YCrCb2BGR);
+    return dst;
+}</code></pre></div>
+<h3 id="ch06">6장 — 산술 · 논리 연산 · 마스크</h3>
+<div class="card" id="ch06-fit-size"><div class="card-h"><span class="t">두 영상 크기·채널 맞추기: add/addWeighted/absdiff 전에 (다르면 실행 중 예외로 종료)</span><span class="id">ch06-fit-size</span><button class="copy">복사</button></div><pre><code>Mat fitTo(const Mat&amp; img, const Mat&amp; ref)
+{
+    Mat dst;
+    resize(img, dst, ref.size());   // 크기를 ref와 같게 (resize)
+    if (dst.channels() != ref.channels())
+        cvtColor(dst, dst, ref.channels() == 1 ? COLOR_BGR2GRAY : COLOR_GRAY2BGR);   // 채널 수도 같게 (1 &lt;-&gt; 3)
+    return dst;
+}
+// 사용: Mat src2fit = fitTo(src2, src1); addWeighted(src1, 0.5, src2fit, 0.5, 0, dst);</code></pre></div>
+<div class="card" id="ch06-arith"><div class="card-h"><span class="t">덧셈·뺄셈·평균·차영상 (교수 예제 6-1, 두 영상은 크기·타입이 같아야 함)</span><span class="id">ch06-arith</span><button class="copy">복사</button></div><pre><code>Mat src1 = imread("lenna256.bmp", IMREAD_GRAYSCALE);
+Mat src2 = imread("square.bmp", IMREAD_GRAYSCALE);
+if (src1.empty() || src2.empty()) { cerr &lt;&lt; "Image load failed!" &lt;&lt; endl; return -1; }
+
+Mat dst1, dst2, dst3, dst4;
+add(src1, src2, dst1);                        // src1 + src2, 255 넘으면 255
+subtract(src1, src2, dst2);                   // src1 - src2, 0 미만이면 0
+addWeighted(src1, 0.5, src2, 0.5, 0, dst3);   // 0.5*src1 + 0.5*src2 + 0 (평균, 블렌딩)
+absdiff(src1, src2, dst4);                    // |src1 - src2| (차영상: 달라진 곳만 밝게)</code></pre></div>
+<div class="card" id="ch06-bitwise"><div class="card-h"><span class="t">비트 연산 AND/OR/XOR/NOT (교수 예제 6-2, 마스크로 영역 자르기에도 씀)</span><span class="id">ch06-bitwise</span><button class="copy">복사</button></div><pre><code>Mat band, bor, bxor, bnot;
+bitwise_and(src1, src2, band);   // 둘 다 1인 비트만 1 (src2가 흰 곳만 src1 남김)
+bitwise_or(src1, src2, bor);     // 하나라도 1이면 1
+bitwise_xor(src1, src2, bxor);   // 서로 다르면 1
+bitwise_not(src1, bnot);         // 반전 (255 - 값)</code></pre></div>
+<div class="card" id="ch06-mask-copyto"><div class="card-h"><span class="t">마스크 합성: 마스크 흰 곳만 다른 영상에 붙이기 (copyTo, 세 영상 크기 같아야 함)</span><span class="id">ch06-mask-copyto</span><button class="copy">복사</button></div><pre><code>Mat plane = imread("airplane.bmp", IMREAD_COLOR);
+Mat mask = imread("mask_plane.bmp", IMREAD_GRAYSCALE);   // 마스크는 꼭 GRAYSCALE(CV_8UC1)로 읽기 (컬러면 오류).
+Mat field = imread("field.bmp", IMREAD_COLOR);
+if (plane.empty() || mask.empty() || field.empty()) { cerr &lt;&lt; "Image load failed!" &lt;&lt; endl; return -1; }
+
+plane.copyTo(field, mask);   // mask != 0 인 픽셀만 plane -&gt; field 로 복사 (copy)</code></pre></div>
+<div class="card" id="ch06-mask-setto"><div class="card-h"><span class="t">마스크 칠하기: 마스크 흰 곳만 한 색으로 (setTo, 크기 같아야 함)</span><span class="id">ch06-mask-setto</span><button class="copy">복사</button></div><pre><code>Mat lenna = imread("lenna.bmp", IMREAD_COLOR);
+Mat smile = imread("mask_smile.bmp", IMREAD_GRAYSCALE);
+if (lenna.empty() || smile.empty()) { cerr &lt;&lt; "Image load failed!" &lt;&lt; endl; return -1; }
+
+lenna.setTo(Scalar(0, 255, 255), smile);   // BGR (0,255,255) = 노란색 (yellow)</code></pre></div>
+<h3 id="ch07">7장 — 필터링</h3>
+<div class="card" id="ch07-blur"><div class="card-h"><span class="t">평균값 필터로 흐리게 할 때 (blur, k x k 커널)</span><span class="id">ch07-blur</span><button class="copy">복사</button></div><pre><code>Mat meanBlur(const Mat&amp; src, int k)
+{
+	Mat dst;
+	blur(src, dst, Size(k, k));   // k가 클수록 더 흐려짐 (3, 5, 7 ...)
+	return dst;
+}</code></pre></div>
+<div class="card" id="ch07-gaussian"><div class="card-h"><span class="t">가우시안 필터로 자연스럽게 흐리게 할 때 (GaussianBlur, sigma)</span><span class="id">ch07-gaussian</span><button class="copy">복사</button></div><pre><code>Mat gaussianBlur(const Mat&amp; src, double sigma)
+{
+	Mat dst;
+	GaussianBlur(src, dst, Size(), sigma);   // Size()면 커널 크기를 sigma로 자동 결정.
+	return dst;
+}</code></pre></div>
+<div class="card" id="ch07-unsharp"><div class="card-h"><span class="t">언샤프 마스크로 영상을 날카롭게 할 때 (sigma = 흐림 정도, alpha = 강도)</span><span class="id">ch07-unsharp</span><button class="copy">복사</button></div><pre><code>Mat unsharp(const Mat&amp; src, double sigma, double alpha)
+{
+	Mat blurred;
+	GaussianBlur(src, blurred, Size(), sigma);
+	Mat dst = (1 + alpha) * src - alpha * blurred;   // 8비트면 0~255로 자동 포화.
+	return dst;
+}</code></pre></div>
+<div class="card" id="ch07-noise-gauss"><div class="card-h"><span class="t">가우시안 잡음을 추가할 때 (stddev = 잡음 표준편차, 흑백·컬러 모두)</span><span class="id">ch07-noise-gauss</span><button class="copy">복사</button></div><pre><code>Mat addGaussianNoise(const Mat&amp; src, int stddev)
+{
+	Mat noise(src.size(), CV_32SC(src.channels()));
+	randn(noise, Scalar::all(0), Scalar::all(stddev));   // 평균 0, 표준편차 stddev
+	Mat dst;
+	add(src, noise, dst, Mat(), src.depth());   // 결과는 원본과 같은 8비트(0~255)로 포화.
+	return dst;
+}</code></pre></div>
+<div class="card" id="ch07-noise-saltpepper"><div class="card-h"><span class="t">소금후추 잡음을 추가할 때 (ratio = 잡음 픽셀 비율, 0.1 = 10%)</span><span class="id">ch07-noise-saltpepper</span><button class="copy">복사</button></div><pre><code>Mat addSaltPepper(const Mat&amp; src, double ratio)
+{
+	Mat dst = src.clone();
+	int num = (int)(src.total() * ratio);
+	for (int i = 0; i &lt; num; i++) {
+		int x = rand() % src.cols;
+		int y = rand() % src.rows;
+		dst(Rect(x, y, 1, 1)).setTo(Scalar::all((i % 2) * 255));   // 번갈아 검은 점(0)·흰 점(255)
+	}
+	return dst;
+}</code></pre></div>
+<div class="card" id="ch07-median"><div class="card-h"><span class="t">미디안 필터로 소금후추 잡음을 없앨 때 (ksize = 3, 5, 7 홀수)</span><span class="id">ch07-median</span><button class="copy">복사</button></div><pre><code>Mat median(const Mat&amp; src, int ksize)
+{
+	Mat dst;
+	medianBlur(src, dst, ksize);
+	return dst;
+}</code></pre></div>
+<div class="card" id="ch07-bilateral"><div class="card-h"><span class="t">엣지는 살리고 잡음만 줄일 때 (양방향 필터, 교재 예: 10, 5)</span><span class="id">ch07-bilateral</span><button class="copy">복사</button></div><pre><code>Mat bilateral(const Mat&amp; src, double sigmaColor, double sigmaSpace)
+{
+	Mat dst;
+	bilateralFilter(src, dst, -1, sigmaColor, sigmaSpace);   // -1: 커널 크기를 sigmaSpace로 자동 결정.
+	return dst;
+}</code></pre></div>
+<div class="card" id="ch07-emboss"><div class="card-h"><span class="t">엠보싱(양각) 효과를 줄 때 (filter2D + 커널, +128로 회색 바탕)</span><span class="id">ch07-emboss</span><button class="copy">복사</button></div><pre><code>Mat emboss(const Mat&amp; src)
+{
+	float data[] = { -1, -1, 0,
+	                 -1,  0, 1,
+	                  0,  1, 1 };
+	Mat kernel(3, 3, CV_32FC1, data);
+	Mat dst;
+	filter2D(src, dst, -1, kernel, Point(-1, -1), 128);
+	return dst;
+}</code></pre></div>
+<div class="card" id="ch07-sharpen"><div class="card-h"><span class="t">샤프닝 커널로 날카롭게 할 때 (filter2D, 커널만 바꾸면 다른 필터)</span><span class="id">ch07-sharpen</span><button class="copy">복사</button></div><pre><code>Mat sharpen(const Mat&amp; src)
+{
+	float data[] = {  0, -1,  0,
+	                 -1,  5, -1,
+	                  0, -1,  0 };
+	Mat kernel(3, 3, CV_32FC1, data);
+	Mat dst;
+	filter2D(src, dst, -1, kernel);
+	return dst;
+}</code></pre></div>
+<div class="card" id="ch07-mosaic"><div class="card-h"><span class="t">영역(ROI)만 모자이크할 때 (block = 한 칸 크기, 예: mosaic(img(rect), 10))</span><span class="id">ch07-mosaic</span><button class="copy">복사</button></div><pre><code>void mosaic(Mat roi, int block)   // Mat을 값으로 받아도 img(rect)와 데이터를 공유하므로 원본에 반영됨.
+{
+	Mat small;
+	resize(roi, small, Size(max(1, roi.cols / block), max(1, roi.rows / block)), 0, 0, INTER_AREA);
+	resize(small, roi, roi.size(), 0, 0, INTER_NEAREST);   // 같은 크기로 다시 키우면 roi에 그대로 써짐.
+}</code></pre></div>
+<h3 id="ch08">8장 — 기하학적 변환</h3>
+<div class="card" id="ch08-translate"><div class="card-h"><span class="t">영상을 가로 tx, 세로 ty 픽셀만큼 이동할 때 (2x3 어파인 행렬 직접 만들기)</span><span class="id">ch08-translate</span><button class="copy">복사</button></div><pre><code>Mat translate(const Mat&amp; src, double tx, double ty)
+{
+	double m[] = { 1, 0, tx,
+	               0, 1, ty };
+	Mat M(2, 3, CV_64FC1, m);
+	Mat dst;
+	warpAffine(src, dst, M, Size());   // Size(): 원본과 같은 크기, 빈 곳은 검정.
+	return dst;
+}</code></pre></div>
+<div class="card" id="ch08-shear"><div class="card-h"><span class="t">영상을 가로 방향으로 기울일 때 (전단 변환, mx = 기울기, 예 0.3)</span><span class="id">ch08-shear</span><button class="copy">복사</button></div><pre><code>Mat shearX(const Mat&amp; src, double mx)
+{
+	double m[] = { 1, mx, 0,
+	               0, 1,  0 };
+	Mat M(2, 3, CV_64FC1, m);
+	Mat dst;
+	warpAffine(src, dst, M, Size(cvRound(src.cols + src.rows * mx), src.rows));   // 잘리지 않게 가로를 늘림.
+	return dst;
+}</code></pre></div>
+<div class="card" id="ch08-resize"><div class="card-h"><span class="t">영상을 f배 확대·축소할 때 (보간: INTER_NEAREST 최근방 / INTER_LINEAR 양선형 / INTER_CUBIC 3차, 축소는 INTER_AREA)</span><span class="id">ch08-resize</span><button class="copy">복사</button></div><pre><code>Mat scaleImage(const Mat&amp; src, double f, int interp)
+{
+	Mat dst;
+	resize(src, dst, Size(), f, f, interp);   // 정해진 크기로: resize(src, dst, Size(640, 480));
+	return dst;
+}</code></pre></div>
+<div class="card" id="ch08-rotate"><div class="card-h"><span class="t">영상 중심 기준으로 회전·확대할 때 (angle &gt; 0 이면 반시계, scale 1.0 = 원래 크기)</span><span class="id">ch08-rotate</span><button class="copy">복사</button></div><pre><code>Mat rotateImage(const Mat&amp; src, double angle, double scale)
+{
+	Point2f cp(src.cols / 2.f, src.rows / 2.f);
+	Mat M = getRotationMatrix2D(cp, angle, scale);   // 2x3 회전 행렬 (5.0은 geometry.hpp 필요)
+	Mat dst;
+	warpAffine(src, dst, M, Size());   // 원본과 같은 크기.
+	return dst;
+}</code></pre></div>
+<div class="card" id="ch08-flip"><div class="card-h"><span class="t">좌우·상하 대칭(뒤집기)할 때 (code: 1 좌우, 0 상하, -1 좌우+상하)</span><span class="id">ch08-flip</span><button class="copy">복사</button></div><pre><code>Mat flipImage(const Mat&amp; src, int code)
+{
+	Mat dst;
+	flip(src, dst, code);
+	return dst;
+}</code></pre></div>
+<div class="card" id="ch08-affine3"><div class="card-h"><span class="t">점 3개를 다른 점 3개로 옮기는 어파인 변환할 때 (getAffineTransform)</span><span class="id">ch08-affine3</span><button class="copy">복사</button></div><pre><code>Mat affineByPoints(const Mat&amp; src, const Point2f srcPts[3], const Point2f dstPts[3])
+{
+	Mat M = getAffineTransform(srcPts, dstPts);   // 2x3 어파인 행렬.
+	Mat dst;
+	warpAffine(src, dst, M, Size());
+	return dst;
+}</code></pre></div>
+<div class="card" id="ch08-perspective"><div class="card-h"><span class="t">네 점(왼위→오위→오아래→왼아래)을 w x h 직사각형으로 펼 때 (투시 변환)</span><span class="id">ch08-perspective</span><button class="copy">복사</button></div><pre><code>Mat warpQuad(const Mat&amp; src, const Point2f srcQuad[4], int w, int h)
+{
+	Point2f dstQuad[4] = { Point2f(0, 0), Point2f(w - 1.f, 0), Point2f(w - 1.f, h - 1.f), Point2f(0, h - 1.f) };
+	Mat pers = getPerspectiveTransform(srcQuad, dstQuad);   // 3x3 투시 행렬 (5.0은 geometry.hpp 필요)
+	Mat dst;
+	warpPerspective(src, dst, pers, Size(w, h));
+	return dst;
+}</code></pre></div>
+<div class="card" id="ch08-map-points"><div class="card-h"><span class="t">변환 행렬로 점 좌표가 어디로 가는지 계산할 때 (2x3이면 transform, 3x3이면 perspectiveTransform)</span><span class="id">ch08-map-points</span><button class="copy">복사</button></div><pre><code>vector&lt;Point2f&gt; mapPoints(const vector&lt;Point2f&gt;&amp; pts, const Mat&amp; M)
+{
+	vector&lt;Point2f&gt; out;
+	if (M.rows == 2) transform(pts, out, M);   // 어파인(이동·회전·전단·크기)
+	else perspectiveTransform(pts, out, M);    // 투시.
+	return out;
+}</code></pre></div>
+
+<h2 id="answers">5. 완성 답안</h2>
+<p>파일 맨 위 주석이 문제문이다. 코드 속 <code>// (1)</code> … 번호가 소항목 — 설명 문서에 그대로 옮겨 쓴다.</p>
+<div class="card" id="mid1"><div class="card-h"><span class="t">중간고사 1 — ROI 히스토그램 <span class="tag">마우스 · 5장</span></span><button class="copy">복사</button></div><pre><code>// 중간고사 1번: 마우스 드래그 ROI의 그레이 히스토그램.
+// 사용법: 그레이 창에서 왼쪽 버튼으로 드래그 -&gt; 놓으면 그 영역의 히스토그램 표시. 다시 드래그하면 교체. 아무 키나 누르면 종료.
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform 등.
+#endif
+#include &lt;iostream&gt;
+using namespace cv;
+using namespace std;
+
+// 마우스 콜백에서 쓰는 상태는 전역 변수로 (userdata 쓰지 않음)
+Mat gray;              // 그레이 원본 (절대 그 위에 그리지 않는다)
+Rect roi;              // (3) 확정된 ROI
+Point startPt;         // 드래그 시작점.
+bool dragging = false;
+
+// 그레이 영상의 히스토그램(256칸) 계산.
+Mat calcGrayHist(const Mat&amp; gray)
+{
+    Mat hist;
+    int channels[] = { 0 };
+    int histSize[] = { 256 };
+    float range[] = { 0, 256 };
+    const float* ranges[] = { range };
+    calcHist(&amp;gray, 1, channels, Mat(), hist, 1, histSize, ranges);
+    return hist;   // 값은 hist.at&lt;float&gt;(i) 로 읽는다 (4.x/5.0 공통)
+}
+
+// 히스토그램 막대그래프(256x100): 가장 큰 칸이 그래프 높이 100에 꽉 차게 맞춘다.
+Mat drawHistImage(const Mat&amp; hist)
+{
+    double histMax;
+    minMaxLoc(hist, 0, &amp;histMax);                        // 최댓값 찾기.
+    Mat imgHist(100, 256, CV_8UC1, Scalar(255));         // 흰 배경.
+    for (int i = 0; i &lt; 256; i++) {
+        int h = cvRound(hist.at&lt;float&gt;(i) * 100 / histMax);   // 최댓값 기준으로 높이 조절.
+        line(imgHist, Point(i, 100), Point(i, 100 - h), Scalar(0));   // 아래에서 위로 검은 막대.
+    }
+    return imgHist;
+}
+
+void onMouse(int event, int x, int y, int flags, void*)
+{
+    if (event == EVENT_LBUTTONDOWN) {
+        dragging = true;
+        startPt = Point(x, y);
+    }
+    // (2) 드래그 중 사각형 표시 — 잔상 없음: 매번 원본 복사본에 새로 그린다.
+    else if (event == EVENT_MOUSEMOVE &amp;&amp; dragging) {
+        Mat view;
+        cvtColor(gray, view, COLOR_GRAY2BGR);            // 원본 복사본(컬러로 바꿔 빨간 사각형이 보이게)
+        rectangle(view, startPt, Point(x, y), Scalar(0, 0, 255), 2);
+        imshow("gray", view);
+    }
+    // (3) 버튼을 놓으면 Rect로 저장하고 히스토그램 계산.
+    else if (event == EVENT_LBUTTONUP &amp;&amp; dragging) {
+        dragging = false;
+        roi = Rect(startPt, Point(x, y)) &amp; Rect(0, 0, gray.cols, gray.rows);   // 어느 방향 드래그든 OK, 영상 밖은 잘라냄.
+        if (roi.area() == 0) return;                     // 클릭만 한 경우 무시.
+        cout &lt;&lt; "ROI = " &lt;&lt; roi &lt;&lt; endl;
+
+        Mat hist = calcGrayHist(gray(roi));              // ROI 부분만 히스토그램.
+
+        // (4) 히스토그램을 별도 영상에 막대그래프로 (최댓값 기준 높이)
+        // (5) 새 ROI를 고르면 같은 창 이름으로 imshow -&gt; 교체·재출력.
+        Mat view;
+        cvtColor(gray, view, COLOR_GRAY2BGR);
+        rectangle(view, roi, Scalar(0, 0, 255), 2);      // 확정된 ROI 표시.
+        imshow("gray", view);
+        imshow("roi", gray(roi));
+        imshow("histogram", drawHistImage(hist));
+    }
+}
+
+int main()
+{
+    // (1) 컬러 영상을 읽어 그레이스케일로 변환·출력.
+    Mat src = imread("lenna.bmp", IMREAD_COLOR);
+    if (src.empty()) { cerr &lt;&lt; "Image load failed!" &lt;&lt; endl; return -1; }
+    cvtColor(src, gray, COLOR_BGR2GRAY);
+
+    imshow("src", src);
+    imshow("gray", gray);                                // 콜백 등록 전에 창을 먼저 만든다.
+    setMouseCallback("gray", onMouse);
+
+    waitKey(0);                                          // 키를 누를 때까지 마우스 이벤트 처리.
+    return 0;
+}</code></pre></div>
+<div class="card" id="mid2"><div class="card-h"><span class="t">중간고사 2 — 동영상 명암비 키보드 조절 + 저장 <span class="tag">키보드 · 동영상 · 5장</span></span><button class="copy">복사</button></div><pre><code>// 중간고사 2번: 동영상 명암비 조절 + 저장.
+// 키: '+' 명암비 증가, '-' 명암비 감소, r/R 원래대로, ESC 종료  (문제가 정한 키로 바꿔 쓸 것)
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform 등.
+#endif
+#include &lt;iostream&gt;
+using namespace cv;
+using namespace std;
+
+// (3) 명암비 조절: dst = (1+alpha)*src - 128*alpha  (alpha&gt;0 대비 증가, alpha&lt;0 대비 감소)
+Mat applyContrast(const Mat&amp; src, double alpha)
+{
+    Mat dst;
+    src.convertTo(dst, -1, 1 + alpha, -128 * alpha);   // convertTo가 0~255로 자동 포화(saturate_cast)
+    return dst;
+}
+
+int main()
+{
+    // (1) 동영상 열기.
+    VideoCapture cap("stopwatch.avi");
+    if (!cap.isOpened()) { cerr &lt;&lt; "Video open failed!" &lt;&lt; endl; return -1; }
+
+    // (5) 입력과 같은 크기·fps로 저장할 VideoWriter 준비.
+    int w = cvRound(cap.get(CAP_PROP_FRAME_WIDTH));
+    int h = cvRound(cap.get(CAP_PROP_FRAME_HEIGHT));
+    double fps = cap.get(CAP_PROP_FPS);
+    if (fps &lt;= 0) fps = 30;                              // fps를 못 읽는 영상 대비.
+    VideoWriter writer("output.avi", VideoWriter::fourcc('M', 'J', 'P', 'G'), fps, Size(w, h));
+    if (!writer.isOpened()) { cerr &lt;&lt; "VideoWriter open failed!" &lt;&lt; endl; return -1; }
+    int delay = cvRound(1000 / fps);                     // 원래 속도로 재생.
+
+    int level = 0;   // (2) 명암비 단계: 0이면 원본, 한 단계 = alpha 0.1
+    Mat frame;
+    while (true) {
+        // (1) 프레임 단위로 읽기 — 끝나면 종료.
+        cap &gt;&gt; frame;
+        if (frame.empty()) break;
+
+        // (4) 현재 단계를 이후 모든 프레임에 적용 (level은 루프 밖 변수라 계속 유지된다)
+        Mat dst = applyContrast(frame, level * 0.1);
+
+        // (5) 처리된 프레임 저장 (frame과 같은 크기·같은 컬러)
+        writer &lt;&lt; dst;
+
+        imshow("original", frame);
+        imshow("contrast", dst);
+
+        // (2) 키로 단계 증가/감소, (4) r/R로 원래 상태 복원.
+        int key = waitKey(delay);
+        if (key == 27) break;                            // ESC
+        else if (key == '+' || key == '=') { level = min(level + 1, 20); cout &lt;&lt; "level = " &lt;&lt; level &lt;&lt; endl; }
+        else if (key == '-') { level = max(level - 1, -9); cout &lt;&lt; "level = " &lt;&lt; level &lt;&lt; endl; }
+        else if (key == 'r' || key == 'R') { level = 0; cout &lt;&lt; "reset" &lt;&lt; endl; }
+    }
+    // cap, writer는 main이 끝날 때 자동으로 닫힌다 (output.avi 완성)
+    return 0;
+}</code></pre></div>
+<div class="card" id="p1"><div class="card-h"><span class="t">예상 1 — 네 점 클릭 투시 변환 + 저장 <span class="tag">마우스 · 8장</span></span><button class="copy">복사</button></div><pre><code>/* 예상 문제: card.bmp에서 마우스로 카드 네 모서리를 클릭해 카드를 반듯하게 펴고 저장하라.
+   (1) card.bmp를 불러와 "src" 창에 표시한다(불러오기 실패 시 메시지 출력 후 종료).
+   (2) 마우스 왼쪽 버튼으로 네 점(왼쪽 위 -&gt; 오른쪽 위 -&gt; 오른쪽 아래 -&gt; 왼쪽 아래)을 클릭하고, 클릭한 곳에 빨간 점을 그린다.
+   (3) 네 점이 모이면 투시 변환으로 200x300 영상으로 펴서 "dst" 창에 표시한다.
+   (4) 결과 영상을 card_dst.png 파일로 저장한다.
+   (5) 'r' 키를 누르면 점과 결과를 지우고 처음부터 다시 찍는다. ESC 키는 종료.
+*/
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform etc.
+#endif
+#include &lt;iostream&gt;
+
+using namespace cv;
+using namespace std;
+
+// 마우스 콜백이 쓰는 상태는 전역 변수로 둔다.
+Mat src, disp, dst;       // 원본, 점을 그린 표시용, 결과.
+Point2f srcQuad[4];       // 클릭한 네 점.
+int cnt = 0;              // 지금까지 클릭한 점 수.
+const int W = 200, H = 300;   // 펼 결과 크기.
+
+void on_mouse(int event, int x, int y, int flags, void*)
+{
+	if (event != EVENT_LBUTTONDOWN || cnt &gt;= 4) return;
+
+	// (2) 클릭한 점 저장 + 빨간 점 표시.
+	srcQuad[cnt++] = Point2f((float)x, (float)y);
+	circle(disp, Point(x, y), 5, Scalar(0, 0, 255), -1);
+	imshow("src", disp);
+
+	if (cnt == 4) {
+		// (3) 투시 변환: 네 점 -&gt; 결과 영상의 네 모서리.
+		Point2f dstQuad[4] = { Point2f(0, 0), Point2f(W - 1.f, 0), Point2f(W - 1.f, H - 1.f), Point2f(0, H - 1.f) };
+		Mat pers = getPerspectiveTransform(srcQuad, dstQuad);   // 3x3 투시 행렬.
+		warpPerspective(src, dst, pers, Size(W, H));
+		imshow("dst", dst);
+
+		// (4) 결과 저장.
+		if (imwrite("card_dst.png", dst)) cout &lt;&lt; "Saved card_dst.png" &lt;&lt; endl;
+		else cerr &lt;&lt; "Save failed!" &lt;&lt; endl;
+	}
+}
+
+int main()
+{
+	// (1) 영상 불러와 표시.
+	src = imread("card.bmp");
+	if (src.empty()) {
+		cerr &lt;&lt; "Image load failed!" &lt;&lt; endl;
+		return -1;
+	}
+	disp = src.clone();
+
+	namedWindow("src");
+	setMouseCallback("src", on_mouse);
+	imshow("src", disp);
+	cout &lt;&lt; "Click 4 corners: top-left, top-right, bottom-right, bottom-left. r: reset, ESC: quit" &lt;&lt; endl;
+
+	while (true) {
+		int key = waitKey(0);
+		if (key == 27) break;   // (5) ESC 종료.
+
+		// (5) r: 처음부터 다시.
+		if (key == 'r' || key == 'R') {
+			cnt = 0;
+			disp = src.clone();
+			imshow("src", disp);
+			if (!dst.empty()) {
+				destroyWindow("dst");
+				dst.release();
+			}
+			cout &lt;&lt; "Reset" &lt;&lt; endl;
+		}
+	}
+	return 0;
+}</code></pre></div>
+<div class="card" id="p2"><div class="card-h"><span class="t">예상 2 — 드래그한 영역만 블러/모자이크 <span class="tag">마우스 · 7장</span></span><button class="copy">복사</button></div><pre><code>/* 예상 문제: lenna.bmp에서 마우스로 드래그한 영역만 블러 또는 모자이크 처리하라.
+   (1) lenna.bmp를 불러와 "img" 창에 표시한다(불러오기 실패 시 메시지 출력 후 종료).
+   (2) 마우스 왼쪽 버튼으로 드래그하는 동안 선택 사각형을 잔상 없이 표시한다.
+   (3) 버튼을 놓으면 선택 영역에만 현재 방식(블러 또는 모자이크)을 적용한다. 여러 번 적용하면 누적된다.
+   (4) 'm' 키로 방식(blur &lt;-&gt; mosaic)을 바꾸고, 현재 방식을 화면에 글자로 표시한다.
+   (5) 'r' 키: 원본으로 복원, 's' 키: 결과를 result.png로 저장, ESC 키: 종료.
+*/
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform etc.
+#endif
+#include &lt;iostream&gt;
+
+using namespace cv;
+using namespace std;
+
+// 마우스·키보드가 쓰는 상태는 전역 변수로 둔다.
+Mat src, img;             // 원본, 누적 결과.
+Point startPt;            // 드래그 시작점.
+bool dragging = false;
+int mode = 0;             // 0: blur, 1: mosaic
+
+// 모자이크: 작게 줄였다가 INTER_NEAREST로 다시 키우면 블록이 생긴다.
+void mosaic(Mat roi, int block)   // Mat을 값으로 받아도 img(rect)와 데이터를 공유하므로 원본에 반영됨.
+{
+	Mat small;
+	resize(roi, small, Size(max(1, roi.cols / block), max(1, roi.rows / block)), 0, 0, INTER_AREA);
+	resize(small, roi, roi.size(), 0, 0, INTER_NEAREST);
+}
+
+// 결과 영상 + (드래그 중이면) 선택 사각형 + 현재 방식 글자를 그려서 표시.
+void show(Rect sel)
+{
+	Mat disp = img.clone();   // 매번 복사본에 그려야 사각형 잔상이 안 남는다.
+	if (sel.area() &gt; 0) rectangle(disp, sel, Scalar(0, 0, 255), 2);
+	putText(disp, mode == 0 ? "mode: blur (m)" : "mode: mosaic (m)", Point(10, 30),
+		FONT_HERSHEY_SIMPLEX, 0.8, Scalar(0, 255, 0), 2);
+	imshow("img", disp);
+}
+
+void on_mouse(int event, int x, int y, int flags, void*)
+{
+	if (event == EVENT_LBUTTONDOWN) {
+		dragging = true;
+		startPt = Point(x, y);
+	}
+	else if (event == EVENT_MOUSEMOVE &amp;&amp; dragging) {
+		// (2) 드래그 중 사각형 표시.
+		show(Rect(startPt, Point(x, y)));
+	}
+	else if (event == EVENT_LBUTTONUP &amp;&amp; dragging) {
+		dragging = false;
+		// 어느 방향으로 드래그해도 되게 Rect(점, 점), 영상 밖으로 나간 부분은 &amp; 로 잘라낸다.
+		Rect r = Rect(startPt, Point(x, y)) &amp; Rect(0, 0, img.cols, img.rows);
+		if (r.width &gt; 1 &amp;&amp; r.height &gt; 1) {
+			// (3) 선택 영역에만 적용 (img에 바로 쓰므로 누적됨)
+			Mat roi = img(r);
+			if (mode == 0) {
+				Mat blurred;
+				GaussianBlur(roi, blurred, Size(), 5);
+				blurred.copyTo(roi);
+			}
+			else {
+				mosaic(roi, 10);
+			}
+		}
+		show(Rect());
+	}
+}
+
+int main()
+{
+	// (1) 영상 불러와 표시.
+	src = imread("lenna.bmp");
+	if (src.empty()) {
+		cerr &lt;&lt; "Image load failed!" &lt;&lt; endl;
+		return -1;
+	}
+	img = src.clone();
+
+	namedWindow("img");
+	setMouseCallback("img", on_mouse);
+	show(Rect());
+	cout &lt;&lt; "Drag: apply, m: blur/mosaic, r: reset, s: save, ESC: quit" &lt;&lt; endl;
+
+	while (true) {
+		int key = waitKey(0);
+		if (key == 27) break;                          // (5) ESC 종료.
+		if (key == 'm' || key == 'M') {                // (4) 방식 전환.
+			mode = 1 - mode;
+			show(Rect());
+		}
+		else if (key == 'r' || key == 'R') {           // (5) 원본 복원.
+			img = src.clone();
+			show(Rect());
+		}
+		else if (key == 's' || key == 'S') {           // (5) 저장.
+			if (imwrite("result.png", img)) cout &lt;&lt; "Saved result.png" &lt;&lt; endl;
+			else cerr &lt;&lt; "Save failed!" &lt;&lt; endl;
+		}
+	}
+	return 0;
+}</code></pre></div>
+<div class="card" id="p3"><div class="card-h"><span class="t">예상 3 — 트랙바 언샤프 마스크 동영상 + 저장 <span class="tag">트랙바 · 동영상 · 7장</span></span><button class="copy">복사</button></div><pre><code>/* 예상 문제: stopwatch.avi 동영상에 트랙바로 강도를 조절하는 언샤프 마스크 필터를 적용하고 저장하라.
+   (1) stopwatch.avi를 재생하며 원본을 "src" 창에 표시한다(열기 실패 시 메시지 출력 후 종료).
+   (2) "dst" 창에 트랙바 2개를 만든다: sigma(1~10), alpha x10(0~30 -&gt; alpha 0.0~3.0).
+   (3) 매 프레임 트랙바 값으로 언샤프 마스크를 적용해 "dst" 창에 실시간 표시하고, 현재 값을 글자로 표시한다.
+   (4) 필터 결과를 원본과 같은 크기·fps로 output.avi에 저장한다.
+   (5) ESC 키를 누르거나 동영상이 끝나면 종료한다.
+*/
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform etc.
+#endif
+#include &lt;iostream&gt;
+
+using namespace cv;
+using namespace std;
+
+// 트랙바 값은 전역 변수로 두고 콜백에서 갱신한다.
+int g_sigma = 3;    // 1~10
+int g_alpha = 10;   // alpha * 10 (0~30)
+
+void on_sigma(int pos, void*) { g_sigma = max(1, pos); }   // sigma 0은 GaussianBlur 오류라 최소 1
+void on_alpha(int pos, void*) { g_alpha = pos; }
+
+int main()
+{
+	// (1) 동영상 열기.
+	VideoCapture cap("stopwatch.avi");
+	if (!cap.isOpened()) {
+		cerr &lt;&lt; "Video open failed!" &lt;&lt; endl;
+		return -1;
+	}
+	double fps = cap.get(CAP_PROP_FPS);
+	if (fps &lt;= 0) fps = 30;   // fps를 못 읽는 영상 대비.
+	int delay = cvRound(1000 / fps);
+	Size size((int)cap.get(CAP_PROP_FRAME_WIDTH), (int)cap.get(CAP_PROP_FRAME_HEIGHT));
+
+	// (4) 같은 크기·fps로 저장 준비.
+	VideoWriter writer("output.avi", VideoWriter::fourcc('M', 'J', 'P', 'G'), fps, size);
+	if (!writer.isOpened()) {
+		cerr &lt;&lt; "VideoWriter open failed!" &lt;&lt; endl;
+		return -1;
+	}
+
+	// (2) 트랙바 2개.
+	namedWindow("dst");
+	createTrackbar("sigma", "dst", nullptr, 10, on_sigma);
+	createTrackbar("alpha x10", "dst", nullptr, 30, on_alpha);
+	setTrackbarPos("sigma", "dst", g_sigma);
+	setTrackbarPos("alpha x10", "dst", g_alpha);
+
+	Mat frame;
+	while (true) {
+		cap &gt;&gt; frame;
+		if (frame.empty()) break;   // (5) 동영상 끝.
+
+		// (3) 언샤프 마스크: (1 + alpha) * 원본 - alpha * 블러.
+		double sigma = g_sigma, alpha = g_alpha / 10.0;
+		Mat blurred;
+		GaussianBlur(frame, blurred, Size(), sigma);
+		Mat dst = (1 + alpha) * frame - alpha * blurred;   // 8비트라 0~255로 자동 포화.
+
+		writer &lt;&lt; dst;   // (4) 저장 (글자 넣기 전 결과)
+
+		putText(dst, format("sigma=%.0f alpha=%.1f", sigma, alpha), Point(10, 30),
+			FONT_HERSHEY_SIMPLEX, 0.8, Scalar(0, 0, 255), 2);
+		imshow("src", frame);
+		imshow("dst", dst);
+
+		int key = waitKey(delay);
+		if (key == 27) break;   // (5) ESC 종료.
+	}
+	cout &lt;&lt; "Saved output.avi" &lt;&lt; endl;
+	return 0;
+}</code></pre></div>
+<div class="card" id="p4"><div class="card-h"><span class="t">예상 4 — 키보드 회전·확대 동영상 + 저장 <span class="tag">키보드 · 동영상 · 8장</span></span><button class="copy">복사</button></div><pre><code>/* 예상 문제: stopwatch.avi를 재생하면서 키보드로 영상을 회전·확대하고 결과를 저장하라.
+   (1) stopwatch.avi를 재생한다(열기 실패 시 메시지 출력 후 종료).
+   (2) 'a' 키: 반시계 방향 10도, 'd' 키: 시계 방향 10도 회전한다(누적).
+   (3) '+' 키: 0.1배 확대, '-' 키: 0.1배 축소한다(최소 0.1배).
+   (4) 'r' 키: 각도 0도, 배율 1.0으로 되돌린다.
+   (5) 회전·확대한 영상을 화면에 현재 각도·배율과 함께 표시하고, 원본과 같은 크기·fps로 output.avi에 저장한다. ESC 키는 종료.
+*/
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform etc.
+#endif
+#include &lt;iostream&gt;
+
+using namespace cv;
+using namespace std;
+
+// 키보드로 바꾸는 상태는 전역 변수로 둔다.
+double g_angle = 0;     // 도(degree), +면 반시계.
+double g_scale = 1.0;
+
+int main()
+{
+	// (1) 동영상 열기.
+	VideoCapture cap("stopwatch.avi");
+	if (!cap.isOpened()) {
+		cerr &lt;&lt; "Video open failed!" &lt;&lt; endl;
+		return -1;
+	}
+	double fps = cap.get(CAP_PROP_FPS);
+	if (fps &lt;= 0) fps = 30;   // fps를 못 읽는 영상 대비.
+	int delay = cvRound(1000 / fps);
+	Size size((int)cap.get(CAP_PROP_FRAME_WIDTH), (int)cap.get(CAP_PROP_FRAME_HEIGHT));
+
+	// (5) 같은 크기·fps로 저장 준비.
+	VideoWriter writer("output.avi", VideoWriter::fourcc('M', 'J', 'P', 'G'), fps, size);
+	if (!writer.isOpened()) {
+		cerr &lt;&lt; "VideoWriter open failed!" &lt;&lt; endl;
+		return -1;
+	}
+	cout &lt;&lt; "a/d: rotate +-10 deg, +/-: scale +-0.1, r: reset, ESC: quit" &lt;&lt; endl;
+
+	Mat frame;
+	while (true) {
+		cap &gt;&gt; frame;
+		if (frame.empty()) break;
+
+		// 영상 중심 기준 회전·확대 행렬 -&gt; 같은 크기로 warpAffine
+		Point2f cp(frame.cols / 2.f, frame.rows / 2.f);
+		Mat M = getRotationMatrix2D(cp, g_angle, g_scale);   // 5.0은 geometry.hpp 필요.
+		Mat dst;
+		warpAffine(frame, dst, M, frame.size());
+
+		writer &lt;&lt; dst;   // (5) 저장 (글자 넣기 전 결과)
+
+		putText(dst, format("angle=%.0f scale=%.1f", g_angle, g_scale), Point(10, 30),
+			FONT_HERSHEY_SIMPLEX, 0.8, Scalar(0, 0, 255), 2);
+		imshow("dst", dst);
+
+		int key = waitKey(delay);
+		if (key == 27) break;                                   // ESC 종료.
+		else if (key == 'a' || key == 'A') g_angle += 10;       // (2) 반시계.
+		else if (key == 'd' || key == 'D') g_angle -= 10;       // (2) 시계.
+		else if (key == '+' || key == '=') g_scale += 0.1;      // (3) 확대 ('='는 Shift 없이 같은 키)
+		else if (key == '-') g_scale = max(0.1, g_scale - 0.1); // (3) 축소, 최소 0.1
+		else if (key == 'r' || key == 'R') {                    // (4) 복원.
+			g_angle = 0;
+			g_scale = 1.0;
+		}
+	}
+	cout &lt;&lt; "Saved output.avi" &lt;&lt; endl;
+	return 0;
+}</code></pre></div>
+<div class="card" id="p5"><div class="card-h"><span class="t">예상 5 — 노이즈 추가 후 4가지 필터 비교 <span class="tag">키보드 · 7장</span></span><button class="copy">복사</button></div><pre><code>/* 예상 문제: lenna.bmp에 잡음을 추가하고 네 가지 필터로 제거한 결과를 비교하라.
+   (1) lenna.bmp를 흑백으로 불러온다(불러오기 실패 시 메시지 출력 후 종료).
+   (2) 'g' 키: 가우시안 잡음(표준편차 10), 'p' 키: 소금후추 잡음(10%)을 원본에 새로 추가한다.
+   (3) 잡음 영상에 평균(blur 5x5), 가우시안(sigma 2), 미디안(5), 양방향(10, 5) 필터를 적용한다.
+   (4) 원본·잡음·필터 결과 4개를 한 창에 2x3으로 모아 이름을 붙여 보여 주고, 각 결과의 PSNR을 콘솔에 출력한다.
+   (5) 's' 키: 비교 영상을 compare.png로 저장, ESC 키: 종료.
+*/
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform etc.
+#endif
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace cv;
+using namespace std;
+
+// 키보드로 바꾸는 상태는 전역 변수로 둔다.
+Mat src, noisy, board;   // board: 비교 영상 (compare는 cv::compare와 이름이 겹쳐 쓰면 안 됨)
+
+// (2) 가우시안 잡음.
+Mat addGaussianNoise(const Mat&amp; img, int stddev)
+{
+	Mat noise(img.size(), CV_32SC(img.channels()));
+	randn(noise, Scalar::all(0), Scalar::all(stddev));
+	Mat dst;
+	add(img, noise, dst, Mat(), img.depth());   // 0~255로 포화.
+	return dst;
+}
+
+// (2) 소금후추 잡음.
+Mat addSaltPepper(const Mat&amp; img, double ratio)
+{
+	Mat dst = img.clone();
+	int num = (int)(img.total() * ratio);
+	for (int i = 0; i &lt; num; i++) {
+		int x = rand() % img.cols;
+		int y = rand() % img.rows;
+		dst(Rect(x, y, 1, 1)).setTo(Scalar::all((i % 2) * 255));   // 번갈아 0, 255
+	}
+	return dst;
+}
+
+// 256x256으로 줄이고 왼쪽 위에 이름 쓰기.
+Mat tile(const Mat&amp; img, const String&amp; name)
+{
+	Mat t;
+	resize(img, t, Size(256, 256), 0, 0, INTER_AREA);
+	putText(t, name, Point(5, 20), FONT_HERSHEY_SIMPLEX, 0.6, Scalar(0), 3);     // 검은 테두리.
+	putText(t, name, Point(5, 20), FONT_HERSHEY_SIMPLEX, 0.6, Scalar(255), 1);   // 흰 글자.
+	return t;
+}
+
+// (3)(4) 필터 4개 적용 -&gt; 비교 창 갱신 + PSNR 출력.
+void update()
+{
+	Mat m, g, md, bf;
+	blur(noisy, m, Size(5, 5));
+	GaussianBlur(noisy, g, Size(), 2);
+	medianBlur(noisy, md, 5);
+	bilateralFilter(noisy, bf, -1, 10, 5);
+
+	Mat top, bottom;
+	hconcat(vector&lt;Mat&gt;{ tile(src, "original"), tile(noisy, "noisy"), tile(m, "mean 5x5") }, top);
+	hconcat(vector&lt;Mat&gt;{ tile(g, "gaussian s=2"), tile(md, "median 5"), tile(bf, "bilateral") }, bottom);
+	vconcat(top, bottom, board);
+	imshow("compare", board);
+
+	// PSNR: 원본과 비슷할수록 큼(dB)
+	cout &lt;&lt; "PSNR noisy=" &lt;&lt; PSNR(src, noisy) &lt;&lt; " mean=" &lt;&lt; PSNR(src, m) &lt;&lt; " gaussian=" &lt;&lt; PSNR(src, g)
+		&lt;&lt; " median=" &lt;&lt; PSNR(src, md) &lt;&lt; " bilateral=" &lt;&lt; PSNR(src, bf) &lt;&lt; endl;
+}
+
+int main()
+{
+	// (1) 흑백으로 불러오기.
+	src = imread("lenna.bmp", IMREAD_GRAYSCALE);
+	if (src.empty()) {
+		cerr &lt;&lt; "Image load failed!" &lt;&lt; endl;
+		return -1;
+	}
+	cout &lt;&lt; "g: gaussian noise, p: salt &amp; pepper noise, s: save, ESC: quit" &lt;&lt; endl;
+
+	noisy = addGaussianNoise(src, 10);   // 처음엔 가우시안 잡음.
+	update();
+
+	while (true) {
+		int key = waitKey(0);
+		if (key == 27) break;                               // (5) ESC 종료.
+		if (key == 'g' || key == 'G') {                     // (2) 가우시안 잡음.
+			noisy = addGaussianNoise(src, 10);
+			update();
+		}
+		else if (key == 'p' || key == 'P') {                // (2) 소금후추 잡음.
+			noisy = addSaltPepper(src, 0.1);
+			update();
+		}
+		else if (key == 's' || key == 'S') {                // (5) 저장.
+			if (imwrite("compare.png", board)) cout &lt;&lt; "Saved compare.png" &lt;&lt; endl;
+			else cerr &lt;&lt; "Save failed!" &lt;&lt; endl;
+		}
+	}
+	return 0;
+}</code></pre></div>
+<div class="card" id="p6"><div class="card-h"><span class="t">예상 6 — 두 영상 블렌딩 비율 키보드 조절 <span class="tag">키보드 · 6장</span></span><button class="copy">복사</button></div><pre><code>/* 예상 문제: 두 영상 블렌딩을 키보드로 조절하기 (6장 addWeighted)
+   (1) field.bmp, airplane.bmp 두 컬러 영상을 불러와 크기를 맞춘다.
+   (2) dst = alpha * src1 + (1 - alpha) * src2 로 합성해 창에 보이고, 현재 alpha 값을 화면에 글자로 표시한다.
+   (3) '+' 키: alpha 0.1 증가, '-' 키: alpha 0.1 감소 (0.0 ~ 1.0 범위를 넘지 않게).
+   (4) 'r' 키: alpha 를 처음 값 0.5 로 되돌린다.
+   (5) 's' 키: 현재 합성 영상을 blend.png 로 저장한다. ESC 키: 종료.
+*/
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform etc.
+#endif
+#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace cv;
+using namespace std;
+
+int main()
+{
+    // (1) 두 영상 읽기 + 크기 맞추기 (크기가 다르면 addWeighted 가 예외로 종료).
+    Mat src1 = imread("field.bmp", IMREAD_COLOR);
+    Mat src2 = imread("airplane.bmp", IMREAD_COLOR);
+    if (src1.empty() || src2.empty()) {
+        cerr &lt;&lt; "Image load failed!" &lt;&lt; endl;
+        return -1;
+    }
+    resize(src2, src2, src1.size());
+
+    int step = 5;   // alpha = step / 10.0 (0.1을 계속 더하면 소수 오차가 쌓여서 정수로 센다)
+    Mat dst;
+
+    while (true) {
+        // (2) 합성 + alpha 값 표시 (글자는 보기용 복사본에만 그린다).
+        double alpha = step / 10.0;
+        addWeighted(src1, alpha, src2, 1.0 - alpha, 0, dst);
+
+        Mat view = dst.clone();
+        putText(view, cv::format("alpha = %.1f", alpha), Point(10, 30),
+            FONT_HERSHEY_SIMPLEX, 1.0, Scalar(0, 0, 255), 2);
+        imshow("blend", view);
+
+        int key = waitKey(0);
+        if (key == 27) break;   // ESC
+
+        // (3) alpha 증가/감소, 0~10 단계로 제한 (= 0.0 ~ 1.0).
+        if (key == '+' || key == '=') step = min(step + 1, 10);
+        else if (key == '-' || key == '_') step = max(step - 1, 0);
+
+        // (4) 리셋.
+        else if (key == 'r' || key == 'R') step = 5;
+
+        // (5) 저장 (글자 없는 합성 영상).
+        else if (key == 's' || key == 'S') {
+            if (imwrite("blend.png", dst)) cout &lt;&lt; "Saved blend.png (alpha = " &lt;&lt; alpha &lt;&lt; ")" &lt;&lt; endl;
+            else cerr &lt;&lt; "Save failed!" &lt;&lt; endl;
+        }
+    }
+
+    destroyAllWindows();
+    return 0;
+}</code></pre></div>
+<div class="card" id="p7"><div class="card-h"><span class="t">예상 7 — 평활화·스트레칭 전후 히스토그램 비교 <span class="tag">마우스 · 5장</span></span><button class="copy">복사</button></div><pre><code>/* 예상 문제: 히스토그램 스트레칭 / 평활화 비교 + 드래그한 영역만 처리하기 (5장)
+   (1) hawkes.bmp 를 그레이스케일로 불러온다.
+   (2) 히스토그램 스트레칭 결과와 히스토그램 평활화 결과를 만든다.
+   (3) 원본 / 스트레칭 / 평활화 영상과 각각의 히스토그램 그래프를 창에 표시한다.
+   (4) 원본(src) 창에서 마우스로 드래그한 사각형 영역(ROI)만 평활화해 roi 창에 보인다 (드래그 중에는 사각형 표시).
+       'm' 키: ROI 처리 방식을 평활화 &lt;-&gt; 스트레칭으로 바꾼다. 여러 번 드래그하면 결과가 누적된다.
+   (5) 'r' 키: roi 결과를 원본으로 되돌린다. 's' 키: 결과 영상을 파일로 저장한다. ESC 키: 종료.
+*/
+#include "opencv2/opencv.hpp"
+#if __has_include(&lt;opencv2/geometry.hpp&gt;)
+#include &lt;opencv2/geometry.hpp&gt;   // OpenCV 5.0: getPerspectiveTransform etc.
+#endif
+#include &lt;iostream&gt;
+using namespace cv;
+using namespace std;
+
+// ---- 마우스 상태는 전역 변수 (콜백 userdata 는 쓰지 않는다) ----
+Mat gSrc;               // 원본 (그레이)
+Mat gRoiResult;         // (4) ROI 처리 결과 (누적)
+bool gDragging = false;
+Point gStart;
+bool gUseEqualize = true;   // true: 평활화, false: 스트레칭 (m key)
+
+// 그레이 영상 히스토그램 (256칸, 읽을 때는 hist.at&lt;float&gt;(i)).
+Mat calcGrayHist(const Mat&amp; img)
+{
+    CV_Assert(img.type() == CV_8UC1);
+    Mat hist;
+    int channels[] = { 0 };
+    int dims = 1;
+    const int histSize[] = { 256 };
+    float graylevel[] = { 0, 256 };
+    const float* ranges[] = { graylevel };
+    calcHist(&amp;img, 1, channels, noArray(), hist, dims, histSize, ranges);
+    return hist;
+}
+
+// 히스토그램 막대그래프 (256x100, 가장 큰 칸 = 높이 100).
+Mat getGrayHistImage(const Mat&amp; hist)
+{
+    CV_Assert(hist.type() == CV_32FC1 &amp;&amp; hist.total() == 256);
+    double histMax;
+    minMaxLoc(hist, 0, &amp;histMax);
+    Mat imgHist(100, 256, CV_8UC1, Scalar(255));
+    for (int i = 0; i &lt; 256; i++) {
+        line(imgHist, Point(i, 100),
+            Point(i, 100 - cvRound(hist.at&lt;float&gt;(i) * 100 / histMax)), Scalar(0));
+    }
+    return imgHist;
+}
+
+// 히스토그램 스트레칭: 최솟값 -&gt; 0, 최댓값 -&gt; 255.
+Mat stretch(const Mat&amp; src)
+{
+    double gmin, gmax;
+    minMaxLoc(src, &amp;gmin, &amp;gmax);
+    if (gmax &lt;= gmin) return src.clone();   // 한 가지 값뿐이면 늘릴 수 없음 (0으로 나누기 방지)
+    Mat dst = (src - gmin) * 255 / (gmax - gmin);
+    return dst;
+}
+
+void showRoiResult()
+{
+    imshow("roi", gRoiResult);
+    imshow("roiHist", getGrayHistImage(calcGrayHist(gRoiResult)));
+}
+
+// (4) 드래그로 ROI 선택 -&gt; 그 영역만 처리.
+void onMouse(int event, int x, int y, int flags, void*)
+{
+    if (event == EVENT_LBUTTONDOWN) {
+        gDragging = true;
+        gStart = Point(x, y);
+    }
+    else if (event == EVENT_MOUSEMOVE &amp;&amp; gDragging) {
+        Mat view;
+        cvtColor(gSrc, view, COLOR_GRAY2BGR);   // 매번 원본 복사본에 그려서 잔상이 남지 않음 (no trail)
+        rectangle(view, gStart, Point(x, y), Scalar(0, 0, 255), 2);
+        imshow("src", view);
+    }
+    else if (event == EVENT_LBUTTONUP &amp;&amp; gDragging) {
+        gDragging = false;
+        imshow("src", gSrc);   // 사각형 지우기 (clear)
+
+        Rect roi = Rect(gStart, Point(x, y)) &amp; Rect(0, 0, gSrc.cols, gSrc.rows);   // 창 밖으로 끌어도 안전 (clip)
+        if (roi.width &lt; 2 || roi.height &lt; 2) return;   // 클릭만 한 경우 무시 (too small)
+
+        Mat part = gRoiResult(roi);   // part 는 gRoiResult 의 그 영역을 가리킨다 (복사 아님, shared)
+        if (gUseEqualize) equalizeHist(part, part);
+        else stretch(part).copyTo(part);
+        cout &lt;&lt; (gUseEqualize ? "Equalized" : "Stretched") &lt;&lt; " ROI " &lt;&lt; roi &lt;&lt; endl;
+        showRoiResult();
+    }
+}
+
+int main()
+{
+    // (1) 그레이스케일로 읽기.
+    gSrc = imread("hawkes.bmp", IMREAD_GRAYSCALE);
+    if (gSrc.empty()) {
+        cerr &lt;&lt; "Image load failed!" &lt;&lt; endl;
+        return -1;
+    }
+
+    // (2) 스트레칭 / 평활화.
+    Mat stretched = stretch(gSrc);
+    Mat equalized;
+    equalizeHist(gSrc, equalized);
+
+    // (3) 영상 + 히스토그램 그래프 표시.
+    imshow("src", gSrc);
+    imshow("srcHist", getGrayHistImage(calcGrayHist(gSrc)));
+    imshow("stretched", stretched);
+    imshow("stretchedHist", getGrayHistImage(calcGrayHist(stretched)));
+    imshow("equalized", equalized);
+    imshow("equalizedHist", getGrayHistImage(calcGrayHist(equalized)));
+
+    // (4) ROI 결과 창 + 마우스 콜백 (콜백 등록 전에 창이 있어야 함).
+    gRoiResult = gSrc.clone();
+    showRoiResult();
+    setMouseCallback("src", onMouse);
+
+    while (true) {
+        int key = waitKey(0);
+        if (key == 27) break;   // ESC
+
+        // (4) ROI 처리 방식 전환.
+        if (key == 'm' || key == 'M') {
+            gUseEqualize = !gUseEqualize;
+            cout &lt;&lt; "ROI mode: " &lt;&lt; (gUseEqualize ? "equalize" : "stretch") &lt;&lt; endl;
+        }
+        // (5) 리셋.
+        else if (key == 'r' || key == 'R') {
+            gRoiResult = gSrc.clone();
+            showRoiResult();
+        }
+        // (5) 저장.
+        else if (key == 's' || key == 'S') {
+            bool ok = imwrite("stretched.png", stretched)
+                &amp;&amp; imwrite("equalized.png", equalized)
+                &amp;&amp; imwrite("roi_result.png", gRoiResult);
+            if (ok) cout &lt;&lt; "Saved stretched.png, equalized.png, roi_result.png" &lt;&lt; endl;
+            else cerr &lt;&lt; "Save failed!" &lt;&lt; endl;
+        }
+    }
+
+    destroyAllWindows();
+    return 0;
+}</code></pre></div>
+
+<h2 id="trap">6. 에러·함정 사전</h2>
+<table>
+<tr><th>증상 (출력 창 문구)</th><th>원인</th><th>처방</th></tr>
+<tr><td><code>LNK2005 main이(가) …에 이미 정의</code> / <code>LNK1169</code></td><td>한 프로젝트에 <code>main</code> 두 개 (중간고사 실패 원인)</td><td>문제별 프로젝트 분리, 또는 다른 cpp를 「빌드에서 제외: 예」</td></tr>
+<tr><td><code>C1083 opencv2/opencv.hpp 파일을 열 수 없습니다</code></td><td>포함 디렉터리 틀림 / 플랫폼이 Win32</td><td>1번 표의 경로·「모든 구성 / x64」 다시 확인</td></tr>
+<tr><td><code>LNK1104 opencv_world….lib 파일을 열 수 없습니다</code></td><td>라이브러리 디렉터리·파일 이름 오타, .dll을 넣음</td><td>lib 폴더의 실제 파일 이름 복사. Debug는 <code>d.lib</code></td></tr>
+<tr><td><code>LNK2019 확인할 수 없는 외부 기호 cv::imread…</code></td><td>추가 종속성 누락 또는 Win32</td><td>추가 종속성에 lib 이름, 도구 모음 x64</td></tr>
+<tr><td>실행 시 「<code>opencv_world….dll</code>이 없어」</td><td>DLL을 못 찾음</td><td>디버깅 → 환경 <code>PATH=…\bin;%PATH%</code>, 안 되면 bin의 dll을 프로젝트 폴더로 복사, VS 재시작</td></tr>
+<tr><td><code>C3861 'getPerspectiveTransform' 식별자를 찾을 수 없습니다</code></td><td>OpenCV 5.x는 <code>geometry.hpp</code>로 옮겨짐</td><td>맨 위 <code>__has_include</code> 세 줄 유지</td></tr>
+<tr><td><code>C4819 현재 코드 페이지(949)에서…</code></td><td>경고일 뿐</td><td>무시해도 된다. 단 아래 줄의 증상이 같이 나오면 그쪽 처방</td></tr>
+<tr><td>멀쩡한 코드에 <code>C1070 #if/#endif 짝</code>, 「식별자를 찾을 수 없습니다」 등 이상한 에러 — <b>한글 주석 바로 다음 줄</b></td><td>파일이 BOM 없는 UTF-8인데 CP949로 읽혀, <b>한글로 끝나는 주석 줄이 다음 줄을 삼킴</b></td><td>그 주석 끝에 <code>.</code>을 붙이거나 주석을 지운다. 또는 파일 → 다른 이름으로 저장 → ▼ 인코딩하여 저장 → 「유니코드(서명 있는 UTF-8)」. 이 사이트 코드는 모든 주석 끝이 ASCII라 안전하다 — <b>직접 한글 주석을 달 때 끝에 <code>.</code></b></td></tr>
+<tr><td><code>C2872 '…': 모호한 기호입니다</code></td><td>내가 만든 전역 변수·함수 이름이 <code>cv::</code> 이름과 겹침 (<code>compare</code>, <code>sum</code>, <code>mean</code>, <code>max</code>, <code>min</code>, <code>size</code> 등)</td><td>이름을 바꾼다 (<code>board</code>, <code>total</code>, <code>g_mean</code> …)</td></tr>
+<tr><td>영상이 비어 있음 (<code>Image load failed</code>)</td><td>파일 위치</td><td><code>.vcxproj</code>가 있는 폴더에 파일 복사, 이름·확장자(<code>.bmp</code>/<code>.jpg</code>) 확인</td></tr>
+<tr><td>창이 바로 닫힘</td><td><code>waitKey()</code> 없음</td><td>마지막에 <code>waitKey();</code></td></tr>
+<tr><td>키를 눌러도 반응 없음</td><td>한글 입력 상태 / 영상 창이 아닌 콘솔에 포커스</td><td>한/영 전환, 영상 창 클릭 후 키</td></tr>
+<tr><td>저장한 동영상이 0KB·재생 안 됨</td><td>프레임 크기 불일치, 흑백 프레임인데 컬러로 열음, 정상 종료 안 함</td><td><code>Size</code>는 입력과 같게, 흑백이면 <code>VideoWriter(…, false)</code>, ESC로 끝내 <code>release</code>되게</td></tr>
+<tr><td>드래그 사각형 잔상이 남음</td><td>같은 Mat에 계속 그림</td><td>마우스 이벤트마다 <code>Mat disp = gray.clone();</code>에 그리고 <code>imshow</code></td></tr>
+<tr><td>ROI 잘라낼 때 죽음</td><td>드래그가 영상 밖이거나 넓이 0</td><td><code>roi &amp;= Rect(0, 0, img.cols, img.rows); if (roi.area() &gt; 0)</code></td></tr>
+<tr><td>히스토그램 값이 이상함 (OpenCV 5.0)</td><td><code>calcHist</code> 결과가 1×256</td><td><code>hist.at&lt;float&gt;(i)</code>로 읽는다 (<code>(i, 0)</code> 금지)</td></tr>
+<tr><td>밝기를 올리면 색이 뒤집힘</td><td>255 넘침</td><td><code>saturate_cast&lt;uchar&gt;()</code> 또는 <code>convertTo</code> / <code>Mat + 숫자</code> (자동 포화)</td></tr>
+</table>
+<p style="color:var(--sub);font-size:13px;margin-top:40px">교재: 황선규, 『OpenCV 4로 배우는 컴퓨터 비전과 머신 러닝』(길벗). 코드 검증: OpenCV 5.0.0 + VS 2022, <code>/std:c++14</code>.</p>
+</main>
+<script>
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.copy'); if (!b) return;
+  const code = b.closest('.card').querySelector('pre code').innerText;
+  const done = () => { b.textContent = '복사됨'; b.classList.add('done'); setTimeout(() => { b.textContent = '복사'; b.classList.remove('done'); }, 1500); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(code).then(done, () => fallback(code, done));
+  else fallback(code, done);
+});
+function fallback(text, done) {
+  const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+  try { document.execCommand('copy'); done(); } catch (_) {} t.remove();
+}
+</script>
+</body>
+</html>

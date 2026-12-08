@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>컴퓨터비전 기말 실기 — 시험장 정리</title>
+<style>
+  :root { --ink:#1d232b; --sub:#5b6573; --line:#dfe3e8; --bg:#f6f7f9; --acc:#0b6bcb; --warn:#b4231a; --ok:#1f7a3a; --code:#16191d; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.6 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; color:var(--ink); background:var(--bg); }
+  nav { position:fixed; top:0; left:0; bottom:0; width:240px; overflow:auto; background:#fff; border-right:1px solid var(--line); padding:16px 14px; font-size:14px; }
+  nav b { display:block; margin:14px 0 4px; color:var(--sub); font-size:12px; }
+  nav a { display:block; color:var(--ink); text-decoration:none; padding:2px 6px; border-radius:4px; }
+  nav a:hover { background:#eef3fb; color:var(--acc); }
+  main { margin-left:240px; padding:24px 36px 120px; max-width:1100px; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  h2 { font-size:20px; margin:48px 0 12px; padding-top:12px; border-top:2px solid var(--ink); }
+  h3 { font-size:16px; margin:28px 0 8px; }
+  p.lead { color:var(--sub); margin:0 0 16px; }
+  table { border-collapse:collapse; width:100%; background:#fff; font-size:14px; margin:8px 0 16px; }
+  th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
+  th { background:#eef1f4; }
+  code { font-family:Consolas,"D2Coding",monospace; font-size:13px; }
+  td code, li code, p code { background:#eef1f4; padding:1px 4px; border-radius:3px; }
+  pre { margin:0; background:var(--code); color:#e6e6e6; padding:14px 16px; overflow:auto; border-radius:0 0 6px 6px; }
+  pre code { font-size:13px; line-height:1.5; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:6px; margin:12px 0 18px; }
+  .card-h { display:flex; align-items:center; gap:10px; padding:8px 12px; border-bottom:1px solid var(--line); }
+  .card-h .t { font-weight:bold; flex:1; }
+  .card-h .id { color:var(--sub); font:12px Consolas,monospace; }
+  button.copy { font:inherit; font-size:13px; padding:3px 12px; border:1px solid var(--acc); color:var(--acc); background:#fff; border-radius:4px; cursor:pointer; }
+  button.copy.done { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .box { background:#fff; border-left:4px solid var(--acc); padding:10px 14px; margin:12px 0; }
+  .box.warn { border-color:var(--warn); }
+  ol.steps li, ul.check li { margin:4px 0; }
+  ul.check { list-style:none; padding-left:0; }
+  ul.check li::before { content:"☐ "; }
+  .tag { display:inline-block; font-size:12px; padding:0 6px; border:1px solid var(--line); border-radius:10px; color:var(--sub); margin-left:4px; }
+  @media (max-width:900px) { nav { position:static; width:auto; } main { margin:0; padding:16px; } }
+</style>
+</head>
+<body>
+<nav>
+  <b>시작</b>
+  <a href="#find">문제 → 어디 보나</a>
+  <a href="#setup">1. 시험 시작 5분</a>
+  <a href="#submit">2. 제출 전 점검</a>
+  <a href="#doc">2-1. 설명 문서 틀</a>
+  <b>뼈대 (복사 → 채우기)</b>
+  <a href="#s1">영상 읽기·저장</a>
+  <a href="#s2">동영상 재생·저장</a>
+  <a href="#s3">키보드로 값 조절</a>
+  <a href="#s4">마우스 드래그·클릭</a>
+  <a href="#s5">트랙바</a>
+  <b>장별 부품</b>
+  <a href="#ch05">5장 밝기·명암비·히스토그램</a>
+  <a href="#ch06">6장 산술·논리 연산</a>
+  <a href="#ch07">7장 필터링</a>
+  <a href="#ch08">8장 기하학적 변환</a>
+  <b>완성 답안</b>
+  <a href="#mid1">중간 1 ROI 히스토그램</a>
+  <a href="#mid2">중간 2 동영상 명암비</a>
+  <a href="#p1">예상 1 네 점 투시 변환</a>
+  <a href="#p2">예상 2 ROI 블러·모자이크</a>
+  <a href="#p3">예상 3 트랙바 언샤프 동영상</a>
+  <a href="#p4">예상 4 키보드 회전·확대 동영상</a>
+  <a href="#p5">예상 5 노이즈 후 필터 비교</a>
+  <a href="#p6">예상 6 두 영상 블렌딩</a>
+  <a href="#p7">예상 7 평활화 전후 비교</a>
+  <b>막혔을 때</b>
+  <a href="#trap">6. 에러·함정 사전</a>
+</nav>
+<main>
+<h1>컴퓨터비전 기말 실기 — 시험장 정리</h1>
+<p class="lead">C++ · OpenCV · Visual Studio. 모든 완성 코드는 OpenCV 5.0에서 실제로 빌드해 확인한 것이고, 4.x에서도 빌드되게 썼다. <b>문제를 읽으면 → 아래 표에서 뼈대를 고르고 → 소항목 (1)부터 하나씩 돌아가게 만든다.</b></p>
+
+<div class="box warn"><b>중간고사의 교훈:</b> 한 프로젝트에 <code>main</code>이 두 개라 빌드가 실패해 아무것도 실행되지 않았다(<code>LNK2005</code>/<code>LNK1169</code>). <b>문제 하나 = 프로젝트 하나 = <code>int main</code> 하나.</b> 소항목을 다 못 해도 <b>돌아가는 상태로</b> 내면 부분 점수가 남는다 — 안 되는 부분을 통째로 주석 처리하지 말고, 되는 데까지 돌아가게 둔다.</div>
+
+<h2 id="find">문제 → 어디 보나</h2>
+<table>
+<tr><th>문제에 이런 말이 있으면</th><th>뼈대</th><th>부품</th><th>비슷한 완성 답안</th></tr>
+<tr><td>마우스 드래그 · 사각형 영역 · ROI · 잔상</td><td><a href="#s4">마우스</a></td><td><a href="#ch05">히스토그램</a></td><td><a href="#mid1">중간 1</a> · <a href="#p2">예상 2</a></td></tr>
+<tr><td>마우스로 점 찍기 · 네 모서리 · 클릭한 위치</td><td><a href="#s4">마우스</a></td><td><a href="#ch08">투시·어파인</a></td><td><a href="#p1">예상 1</a></td></tr>
+<tr><td>키보드로 증가/감소 · 단계 · r 키로 복원</td><td><a href="#s3">키보드</a></td><td>—</td><td><a href="#mid2">중간 2</a> · <a href="#p4">예상 4</a> · <a href="#p6">예상 6</a></td></tr>
+<tr><td>트랙바 · 슬라이더로 조절</td><td><a href="#s5">트랙바</a></td><td>—</td><td><a href="#p3">예상 3</a></td></tr>
+<tr><td>동영상 재생 · 새 동영상으로 저장 · 같은 크기</td><td><a href="#s2">동영상</a></td><td>—</td><td><a href="#mid2">중간 2</a> · <a href="#p3">예상 3</a> · <a href="#p4">예상 4</a></td></tr>
+<tr><td>밝기 · 명암비 · 포화(0~255) · 히스토그램 · 스트레칭 · 평활화</td><td>—</td><td><a href="#ch05">5장</a></td><td><a href="#mid1">중간 1</a> · <a href="#mid2">중간 2</a> · <a href="#p7">예상 7</a></td></tr>
+<tr><td>덧셈 · 뺄셈 · 차영상 · 블렌딩(가중합) · 마스크 · AND/OR/XOR</td><td>—</td><td><a href="#ch06">6장</a></td><td><a href="#p6">예상 6</a></td></tr>
+<tr><td>블러 · 가우시안 · 샤프닝 · 언샤프 · 노이즈 · 미디안 · 양방향</td><td>—</td><td><a href="#ch07">7장</a></td><td><a href="#p3">예상 3</a> · <a href="#p5">예상 5</a> · <a href="#p2">예상 2</a></td></tr>
+<tr><td>이동 · 회전 · 확대/축소 · 대칭 · 전단 · 어파인 · 투시</td><td>—</td><td><a href="#ch08">8장</a></td><td><a href="#p1">예상 1</a> · <a href="#p4">예상 4</a></td></tr>
+</table>
+
+<h2 id="setup">1. 시험 시작 5분 — 프로젝트 만들기</h2>
+<p>중간고사 때 시험장 PC의 OpenCV는 <code>C:\Users\HOSEO\Desktop\opencv</code>에 있었다. 아래 <code>&lt;opencv&gt;</code>는 그 폴더다. <b>탐색기로 먼저 열어 실제 폴더 이름을 확인</b>한다(<code>vc15</code>/<code>vc16</code>/<code>vc17</code>, lib 파일 이름의 버전 숫자).</p>
+<ol class="steps">
+<li>VS → 새 프로젝트 → <b>빈 프로젝트(C++)</b>, 이름 <code>학번_Q1</code>.</li>
+<li>위쪽 도구 모음을 <b>Debug | x64</b>로 맞춘다(Win32면 링크 에러).</li>
+<li>프로젝트 우클릭 → 속성 → 위쪽 <b>구성: 모든 구성 / 플랫폼: x64</b>:
+  <table>
+  <tr><td>C/C++ → 일반 → 추가 포함 디렉터리</td><td><code>&lt;opencv&gt;\build\include</code></td></tr>
+  <tr><td>링커 → 일반 → 추가 라이브러리 디렉터리</td><td><code>&lt;opencv&gt;\build\x64\vc16\lib</code> (vc 숫자는 실제 폴더대로)</td></tr>
+  <tr><td>링커 → 입력 → 추가 종속성 (구성: <b>Debug</b>)</td><td><code>opencv_world4XXd.lib</code> — lib 폴더의 <b>d 붙은</b> 파일 이름 그대로 (예: <code>opencv_world4100d.lib</code>). <b>.dll을 넣지 말 것</b></td></tr>
+  <tr><td>디버깅 → 환경</td><td><code>PATH=&lt;opencv&gt;\build\x64\vc16\bin;%PATH%</code></td></tr>
+  </table></li>
+<li>소스 파일 우클릭 → 추가 → 새 항목 → <code>main.cpp</code> → 아래 뼈대를 붙여 넣는다.</li>
+<li><b>영상·동영상 파일은 <code>.vcxproj</code>가 있는 프로젝트 폴더에 복사</b>한다(VS에서 F5로 실행하면 그 폴더가 작업 폴더).</li>
+<li>F5 → 창이 뜨면 설정 끝. <b>두 번째 문제는 솔루션 우클릭 → 추가 → 새 프로젝트</b>로 따로 만들고 3번을 반복, 실행할 프로젝트를 우클릭 → <b>시작 프로젝트로 설정</b>.</li>
+</ol>
+<div class="box">버전 확인: lib 파일 이름이 <code>opencv_world4xx</code>면 4.x, <code>opencv_world5xx</code>면 5.x. 이 사이트의 코드는 맨 위의 <code>#if __has_include(&lt;opencv2/geometry.hpp&gt;)</code> 세 줄 덕에 둘 다 빌드된다 — <b>지우지 말 것</b>.</div>
+
+<h2 id="submit">2. 제출 전 점검 (끝나기 15분 전)</h2>
+<ul class="check">
+<li>문제마다 프로젝트를 <b>각각 F5로 실행</b>해 창이 뜨는 것을 눈으로 확인했다 (출력 창 「빌드: 성공 1」).</li>
+<li>프로젝트마다 <code>int main</code>이 <b>하나</b>다. 한 프로젝트에 cpp를 여러 개 둬야 하면 나머지는 파일 우클릭 → 속성 → <b>빌드에서 제외: 예</b>.</li>
+<li>코드가 읽는 입력 파일(영상·동영상)이 zip에 함께 들어간다. 파일 이름이 코드와 같다.</li>
+<li>저장해야 하는 결과(<code>output.avi</code>, <code>result.png</code>)가 실제로 생겼고 재생/열기가 된다.</li>
+<li>설명 문서에 소항목마다 「요구 → 어떻게 했나(핵심 함수) → 실행 캡처」가 있다 (아래 틀).</li>
+<li>zip 이름 <code>학번_이름.zip</code>. <b>솔루션의 <code>.vs</code>·<code>x64</code> 폴더는 빼도 된다</b>(중간고사 zip 316MB의 대부분이 <code>.vs</code> 캐시였다) — 소스·vcxproj·sln·입력 파일·문서는 꼭 넣는다.</li>
+<li>올린 뒤 LMS에서 첨부 파일 이름·크기를 다시 확인했다.</li>
+</ul>
+
+<h3 id="doc">2-1. 설명 문서 틀 (한글/워드에 복사)</h3>
+<div class="card"><div class="card-h"><span class="t">문서 틀</span><button class="copy">복사</button></div><pre><code>학번 이름 — 컴퓨터비전 기말고사
+
+[문제 1] (문제 제목)
+실행 방법: 프로젝트 학번_Q1, 입력 파일 lenna.bmp, 키/마우스 조작: ...
+
+(1) 요구: (문제 문장 요약)
+    구현: (핵심 함수 + 왜) 예) cvtColor(src, gray, COLOR_BGR2GRAY)로 그레이 변환 후 imshow로 출력
+    실행 화면: [캡처]
+(2) 요구: ...
+    구현: ...
+    실행 화면: [캡처]
+...
+미완성/제한 사항: (안 되는 부분을 솔직히 — 되는 부분까지의 점수를 지킨다)
+
+[문제 2] ...</code></pre></div>
+
+<h2 id="skel">3. 뼈대 — 통째로 복사해 시작한다</h2>
+<p>각 뼈대는 그 자체로 빌드·실행되는 완전한 프로그램이다. 상태(값·좌표·ROI)는 <b>전역 변수</b>에 두고 콜백·루프에서 같이 쓴다 — 콜백의 <code>userdata</code> 형 변환은 쓰지 않는다(중간고사에서 <code>VideoCapture</code>를 넘기고 <code>Mat</code>으로 꺼내 죽는 코드가 나왔다).</p>
+<div class="card" id="s1"><div class="card-h"><span class="t">영상 읽기 · 그레이 변환 · 표시 · 저장</span><button class="copy">복사</button></div><!--file:src/skeleton/s1_image_io.cpp--></div>
+<div class="card" id="s2"><div class="card-h"><span class="t">동영상 재생 + 같은 크기·fps로 저장</span><button class="copy">복사</button></div><!--file:src/skeleton/s2_video_rw.cpp--></div>
+<div class="card" id="s3"><div class="card-h"><span class="t">키보드로 값 증가/감소/복원 (waitKey 루프)</span><button class="copy">복사</button></div><!--file:src/skeleton/s3_keyboard.cpp--></div>
+<div class="card" id="s4"><div class="card-h"><span class="t">마우스 — 드래그 ROI(잔상 없음) · 점 클릭 수집</span><button class="copy">복사</button></div><!--file:src/skeleton/s4_mouse.cpp--></div>
+<div class="card" id="s5"><div class="card-h"><span class="t">트랙바로 값 조절</span><button class="copy">복사</button></div><!--file:src/skeleton/s5_trackbar.cpp--></div>
+
+<h2 id="parts">4. 장별 부품 — 뼈대 안에 끼워 넣는 조각</h2>
+<p>조각은 함수 단위다. 뼈대의 <code>main</code> 위에 함수를 붙이고, 루프 안에서 부른다.</p>
+<h3 id="ch05">5장 — 밝기 · 명암비 · 히스토그램</h3>
+<!--snips:ch05-->
+<h3 id="ch06">6장 — 산술 · 논리 연산 · 마스크</h3>
+<!--snips:ch06-->
+<h3 id="ch07">7장 — 필터링</h3>
+<!--snips:ch07-->
+<h3 id="ch08">8장 — 기하학적 변환</h3>
+<!--snips:ch08-->
+
+<h2 id="answers">5. 완성 답안</h2>
+<p>파일 맨 위 주석이 문제문이다. 코드 속 <code>// (1)</code> … 번호가 소항목 — 설명 문서에 그대로 옮겨 쓴다.</p>
+<div class="card" id="mid1"><div class="card-h"><span class="t">중간고사 1 — ROI 히스토그램 <span class="tag">마우스 · 5장</span></span><button class="copy">복사</button></div><!--file:src/answers/mid1_roi_hist.cpp--></div>
+<div class="card" id="mid2"><div class="card-h"><span class="t">중간고사 2 — 동영상 명암비 키보드 조절 + 저장 <span class="tag">키보드 · 동영상 · 5장</span></span><button class="copy">복사</button></div><!--file:src/answers/mid2_video_contrast.cpp--></div>
+<div class="card" id="p1"><div class="card-h"><span class="t">예상 1 — 네 점 클릭 투시 변환 + 저장 <span class="tag">마우스 · 8장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_perspective_click.cpp--></div>
+<div class="card" id="p2"><div class="card-h"><span class="t">예상 2 — 드래그한 영역만 블러/모자이크 <span class="tag">마우스 · 7장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_roi_mosaic.cpp--></div>
+<div class="card" id="p3"><div class="card-h"><span class="t">예상 3 — 트랙바 언샤프 마스크 동영상 + 저장 <span class="tag">트랙바 · 동영상 · 7장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_unsharp_video.cpp--></div>
+<div class="card" id="p4"><div class="card-h"><span class="t">예상 4 — 키보드 회전·확대 동영상 + 저장 <span class="tag">키보드 · 동영상 · 8장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_rotate_video.cpp--></div>
+<div class="card" id="p5"><div class="card-h"><span class="t">예상 5 — 노이즈 추가 후 4가지 필터 비교 <span class="tag">키보드 · 7장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_noise_filter.cpp--></div>
+<div class="card" id="p6"><div class="card-h"><span class="t">예상 6 — 두 영상 블렌딩 비율 키보드 조절 <span class="tag">키보드 · 6장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_blend_keyboard.cpp--></div>
+<div class="card" id="p7"><div class="card-h"><span class="t">예상 7 — 평활화·스트레칭 전후 히스토그램 비교 <span class="tag">마우스 · 5장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_equalize_compare.cpp--></div>
+
+<h2 id="trap">6. 에러·함정 사전</h2>
+<table>
+<tr><th>증상 (출력 창 문구)</th><th>원인</th><th>처방</th></tr>
+<tr><td><code>LNK2005 main이(가) …에 이미 정의</code> / <code>LNK1169</code></td><td>한 프로젝트에 <code>main</code> 두 개 (중간고사 실패 원인)</td><td>문제별 프로젝트 분리, 또는 다른 cpp를 「빌드에서 제외: 예」</td></tr>
+<tr><td><code>C1083 opencv2/opencv.hpp 파일을 열 수 없습니다</code></td><td>포함 디렉터리 틀림 / 플랫폼이 Win32</td><td>1번 표의 경로·「모든 구성 / x64」 다시 확인</td></tr>
+<tr><td><code>LNK1104 opencv_world….lib 파일을 열 수 없습니다</code></td><td>라이브러리 디렉터리·파일 이름 오타, .dll을 넣음</td><td>lib 폴더의 실제 파일 이름 복사. Debug는 <code>d.lib</code></td></tr>
+<tr><td><code>LNK2019 확인할 수 없는 외부 기호 cv::imread…</code></td><td>추가 종속성 누락 또는 Win32</td><td>추가 종속성에 lib 이름, 도구 모음 x64</td></tr>
+<tr><td>실행 시 「<code>opencv_world….dll</code>이 없어」</td><td>DLL을 못 찾음</td><td>디버깅 → 환경 <code>PATH=…\bin;%PATH%</code>, 안 되면 bin의 dll을 프로젝트 폴더로 복사, VS 재시작</td></tr>
+<tr><td><code>C3861 'getPerspectiveTransform' 식별자를 찾을 수 없습니다</code></td><td>OpenCV 5.x는 <code>geometry.hpp</code>로 옮겨짐</td><td>맨 위 <code>__has_include</code> 세 줄 유지</td></tr>
+<tr><td><code>C4819 현재 코드 페이지(949)에서…</code></td><td>경고일 뿐</td><td>무시해도 된다. 단 아래 줄의 증상이 같이 나오면 그쪽 처방</td></tr>
+<tr><td>멀쩡한 코드에 <code>C1070 #if/#endif 짝</code>, 「식별자를 찾을 수 없습니다」 등 이상한 에러 — <b>한글 주석 바로 다음 줄</b></td><td>파일이 BOM 없는 UTF-8인데 CP949로 읽혀, <b>한글로 끝나는 주석 줄이 다음 줄을 삼킴</b></td><td>그 주석 끝에 <code>.</code>을 붙이거나 주석을 지운다. 또는 파일 → 다른 이름으로 저장 → ▼ 인코딩하여 저장 → 「유니코드(서명 있는 UTF-8)」. 이 사이트 코드는 모든 주석 끝이 ASCII라 안전하다 — <b>직접 한글 주석을 달 때 끝에 <code>.</code></b></td></tr>
+<tr><td><code>C2872 '…': 모호한 기호입니다</code></td><td>내가 만든 전역 변수·함수 이름이 <code>cv::</code> 이름과 겹침 (<code>compare</code>, <code>sum</code>, <code>mean</code>, <code>max</code>, <code>min</code>, <code>size</code> 등)</td><td>이름을 바꾼다 (<code>board</code>, <code>total</code>, <code>g_mean</code> …)</td></tr>
+<tr><td>영상이 비어 있음 (<code>Image load failed</code>)</td><td>파일 위치</td><td><code>.vcxproj</code>가 있는 폴더에 파일 복사, 이름·확장자(<code>.bmp</code>/<code>.jpg</code>) 확인</td></tr>
+<tr><td>창이 바로 닫힘</td><td><code>waitKey()</code> 없음</td><td>마지막에 <code>waitKey();</code></td></tr>
+<tr><td>키를 눌러도 반응 없음</td><td>한글 입력 상태 / 영상 창이 아닌 콘솔에 포커스</td><td>한/영 전환, 영상 창 클릭 후 키</td></tr>
+<tr><td>저장한 동영상이 0KB·재생 안 됨</td><td>프레임 크기 불일치, 흑백 프레임인데 컬러로 열음, 정상 종료 안 함</td><td><code>Size</code>는 입력과 같게, 흑백이면 <code>VideoWriter(…, false)</code>, ESC로 끝내 <code>release</code>되게</td></tr>
+<tr><td>드래그 사각형 잔상이 남음</td><td>같은 Mat에 계속 그림</td><td>마우스 이벤트마다 <code>Mat disp = gray.clone();</code>에 그리고 <code>imshow</code></td></tr>
+<tr><td>ROI 잘라낼 때 죽음</td><td>드래그가 영상 밖이거나 넓이 0</td><td><code>roi &amp;= Rect(0, 0, img.cols, img.rows); if (roi.area() &gt; 0)</code></td></tr>
+<tr><td>히스토그램 값이 이상함 (OpenCV 5.0)</td><td><code>calcHist</code> 결과가 1×256</td><td><code>hist.at&lt;float&gt;(i)</code>로 읽는다 (<code>(i, 0)</code> 금지)</td></tr>
+<tr><td>밝기를 올리면 색이 뒤집힘</td><td>255 넘침</td><td><code>saturate_cast&lt;uchar&gt;()</code> 또는 <code>convertTo</code> / <code>Mat + 숫자</code> (자동 포화)</td></tr>
+</table>
+<p style="color:var(--sub);font-size:13px;margin-top:40px">교재: 황선규, 『OpenCV 4로 배우는 컴퓨터 비전과 머신 러닝』(길벗). 코드 검증: OpenCV 5.0.0 + VS 2022, <code>/std:c++14</code>.</p>
+</main>
+<script>
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.copy'); if (!b) return;
+  const code = b.closest('.card').querySelector('pre code').innerText;
+  const done = () => { b.textContent = '복사됨'; b.classList.add('done'); setTimeout(() => { b.textContent = '복사'; b.classList.remove('done'); }, 1500); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(code).then(done, () => fallback(code, done));
+  else fallback(code, done);
+});
+function fallback(text, done) {
+  const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+  try { document.execCommand('copy'); done(); } catch (_) {} t.remove();
+}
+</script>
+</body>
+</html>
