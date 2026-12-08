@@ -82,6 +82,11 @@
   <a href="#p6">예상 6 두 영상 블렌딩</a>
   <a href="#p7">예상 7 평활화 전후 비교</a>
   <a href="#p8">예상 8 동영상 + 마우스 모자이크</a>
+  <a href="#p9">예상 9 클릭 위치 마스크 합성</a>
+  <a href="#p10">예상 10 동영상 움직임 검출</a>
+  <a href="#p11">예상 11 밝기·명암비 트랙바 2개</a>
+  <a href="#p12">예상 12 키보드 필터 동영상</a>
+  <a href="#p13">예상 13 마우스 돋보기</a>
   <b>막혔을 때</b>
   <a href="#trap">6. 에러·함정 사전</a>
 </nav>
@@ -95,15 +100,16 @@
 <table>
 <tr><th>문제에 이런 말이 있으면</th><th>뼈대</th><th>부품</th><th>비슷한 완성 답안</th></tr>
 <tr><td>마우스 드래그 · 사각형 영역 · ROI · 잔상</td><td><a href="#s4">마우스</a></td><td><a href="#ch05">히스토그램</a></td><td><a href="#mid1">중간 1</a> · <a href="#p2">예상 2</a></td></tr>
-<tr><td>마우스로 점 찍기 · 네 모서리 · 클릭한 위치</td><td><a href="#s4">마우스</a></td><td><a href="#ch08">투시·어파인</a></td><td><a href="#p1">예상 1</a></td></tr>
+<tr><td>마우스로 점 찍기 · 네 모서리 · 클릭한 위치</td><td><a href="#s4">마우스</a></td><td><a href="#ch08">투시·어파인</a></td><td><a href="#p1">예상 1</a> · <a href="#p9">예상 9</a>(클릭한 곳에 붙이기)</td></tr>
+<tr><td>마우스를 <b>움직이면</b> 따라다니기 · 커서 주변 확대 · 돋보기</td><td><a href="#s4">마우스</a></td><td><a href="#ch08">크기 변환</a></td><td><a href="#p13">예상 13</a> — <code>EVENT_MOUSEMOVE</code>, 영역을 영상 안으로 밀어 넣기</td></tr>
 <tr><td><b>재생 중인 동영상(웹캠)</b>에 마우스로 영역 지정 · 그 영역만 계속 처리</td><td><a href="#s2">동영상</a> + <a href="#s4">마우스</a></td><td><a href="#ch07">모자이크·블러</a></td><td><a href="#p8">예상 8</a> — 콜백은 좌표만 기록, 그리기는 루프에서</td></tr>
-<tr><td>키보드로 증가/감소 · 단계 · r 키로 복원</td><td><a href="#s3">키보드</a></td><td>—</td><td><a href="#mid2">중간 2</a> · <a href="#p4">예상 4</a> · <a href="#p6">예상 6</a></td></tr>
-<tr><td>트랙바 · 슬라이더로 조절</td><td><a href="#s5">트랙바</a></td><td>—</td><td><a href="#p3">예상 3</a></td></tr>
-<tr><td>동영상 재생 · 새 동영상으로 저장 · 같은 크기</td><td><a href="#s2">동영상</a></td><td>—</td><td><a href="#mid2">중간 2</a> · <a href="#p3">예상 3</a> · <a href="#p4">예상 4</a></td></tr>
-<tr><td>밝기 · 명암비 · 포화(0~255) · 히스토그램 · 스트레칭 · 평활화</td><td>—</td><td><a href="#ch05">5장</a></td><td><a href="#mid1">중간 1</a> · <a href="#mid2">중간 2</a> · <a href="#p7">예상 7</a></td></tr>
-<tr><td>덧셈 · 뺄셈 · 차영상 · 블렌딩(가중합) · 마스크 · AND/OR/XOR</td><td>—</td><td><a href="#ch06">6장</a></td><td><a href="#p6">예상 6</a></td></tr>
-<tr><td>블러 · 가우시안 · 샤프닝 · 언샤프 · 노이즈 · 미디안 · 양방향</td><td>—</td><td><a href="#ch07">7장</a></td><td><a href="#p3">예상 3</a> · <a href="#p5">예상 5</a> · <a href="#p2">예상 2</a></td></tr>
-<tr><td>이동 · 회전 · 확대/축소 · 대칭 · 전단 · 어파인 · 투시</td><td>—</td><td><a href="#ch08">8장</a></td><td><a href="#p1">예상 1</a> · <a href="#p4">예상 4</a></td></tr>
+<tr><td>키보드로 증가/감소 · 단계 · r 키로 복원</td><td><a href="#s3">키보드</a></td><td>—</td><td><a href="#mid2">중간 2</a> · <a href="#p4">예상 4</a> · <a href="#p6">예상 6</a> · <a href="#p12">예상 12</a>(숫자 키로 모드 바꾸기)</td></tr>
+<tr><td>트랙바 · 슬라이더로 조절</td><td><a href="#s5">트랙바</a></td><td>—</td><td><a href="#p3">예상 3</a> · <a href="#p10">예상 10</a> · <a href="#p11">예상 11</a>(트랙바 2개 · 음수 범위)</td></tr>
+<tr><td>동영상 재생 · 새 동영상으로 저장 · 같은 크기</td><td><a href="#s2">동영상</a></td><td>—</td><td><a href="#mid2">중간 2</a> · <a href="#p3">예상 3</a> · <a href="#p4">예상 4</a> · <a href="#p10">예상 10</a> · <a href="#p12">예상 12</a></td></tr>
+<tr><td>밝기 · 명암비 · 포화(0~255) · 히스토그램 · 스트레칭 · 평활화</td><td>—</td><td><a href="#ch05">5장</a></td><td><a href="#mid1">중간 1</a> · <a href="#mid2">중간 2</a> · <a href="#p7">예상 7</a> · <a href="#p11">예상 11</a></td></tr>
+<tr><td>덧셈 · 뺄셈 · 차영상 · 블렌딩(가중합) · 마스크 · AND/OR/XOR</td><td>—</td><td><a href="#ch06">6장</a></td><td><a href="#p6">예상 6</a> · <a href="#p9">예상 9</a>(마스크) · <a href="#p10">예상 10</a>(차영상)</td></tr>
+<tr><td>블러 · 가우시안 · 샤프닝 · 언샤프 · 노이즈 · 미디안 · 양방향</td><td>—</td><td><a href="#ch07">7장</a></td><td><a href="#p3">예상 3</a> · <a href="#p5">예상 5</a> · <a href="#p2">예상 2</a> · <a href="#p12">예상 12</a>(엠보싱 filter2D)</td></tr>
+<tr><td>이동 · 회전 · 확대/축소 · 대칭 · 전단 · 어파인 · 투시</td><td>—</td><td><a href="#ch08">8장</a></td><td><a href="#p1">예상 1</a> · <a href="#p4">예상 4</a> · <a href="#p13">예상 13</a>(보간법)</td></tr>
 </table>
 
 <h2 id="setup">1. 시험 시작 — 환경 만들기 (목표 10분)</h2>
@@ -238,6 +244,11 @@
 <div class="card" id="p6"><div class="card-h"><span class="t">예상 6 — 두 영상 블렌딩 비율 키보드 조절 <span class="tag">키보드 · 6장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_blend_keyboard.cpp--></div>
 <div class="card" id="p7"><div class="card-h"><span class="t">예상 7 — 평활화·스트레칭 전후 히스토그램 비교 <span class="tag">마우스 · 5장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_equalize_compare.cpp--></div>
 <div class="card" id="p8"><div class="card-h"><span class="t">예상 8 — 재생 중 동영상에서 드래그한 영역만 모자이크 + 저장 <span class="tag">마우스 · 동영상 · 7장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_video_mouse_mosaic.cpp--></div>
+<div class="card" id="p9"><div class="card-h"><span class="t">예상 9 — 클릭한 위치에 비행기를 마스크로 합성 + 저장 <span class="tag">마우스 · 6장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_mask_paste_click.cpp--></div>
+<div class="card" id="p10"><div class="card-h"><span class="t">예상 10 — 동영상 움직임 검출(앞 프레임과 차영상) + 저장 <span class="tag">트랙바 · 동영상 · 6장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_motion_diff_video.cpp--></div>
+<div class="card" id="p11"><div class="card-h"><span class="t">예상 11 — 밝기·명암비 트랙바 2개 + 실시간 히스토그램 <span class="tag">트랙바 · 5장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_bc_trackbar_hist.cpp--></div>
+<div class="card" id="p12"><div class="card-h"><span class="t">예상 12 — 숫자 키로 엠보싱·샤프닝·블러 바꿔 가며 동영상 저장 <span class="tag">키보드 · 동영상 · 7장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_filter_keys_video.cpp--></div>
+<div class="card" id="p13"><div class="card-h"><span class="t">예상 13 — 마우스 돋보기(보간법·배율) <span class="tag">마우스 · 키보드 · 8장</span></span><button class="copy">복사</button></div><!--file:src/answers/p_magnifier_mouse.cpp--></div>
 
 <h2 id="trap">6. 에러·함정 사전</h2>
 <table>
